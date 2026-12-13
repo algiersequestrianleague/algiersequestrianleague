@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" translate="no">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="google" content="notranslate">
 <meta name="theme-color" content="#14432b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -89,7 +90,33 @@ select+.card,select+.hint{margin-top:12px}
 .days{display:grid;grid-template-columns:1fr;gap:6px}
 .day{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}
 .day select{margin:0}
+.pick{border:1.5px solid var(--line);border-radius:10px;background:var(--card);max-height:190px;overflow-y:auto;margin-top:4px}.pick button{display:block;width:100%;text-align:start;padding:11px 14px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:1rem;cursor:pointer}.pick button:last-child{border-bottom:0}.pick button:active{background:var(--okbg)}
 .hp{position:fixed;top:-100px;left:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.nl span{display:inline-block;margin:3px 4px 3px 0;padding:2px 12px;border:1px solid var(--line);border-radius:14px}
+.ev.hl{outline:3px solid var(--gold);border-radius:10px}
+.shl{cursor:pointer;margin-inline-end:10px}
+.noteb{border-inline-start:4px solid var(--gold);background:var(--warn);padding:10px 12px;border-radius:8px;margin:8px 0}
+.newb{background:var(--gold);color:#000;border-radius:10px;padding:0 8px;font-size:.75rem;font-weight:700}
+.dlb{display:inline-block;border:1.5px solid var(--green);color:var(--green);border-radius:20px;padding:5px 14px;font-size:.9rem;text-decoration:none;margin:3px 4px 3px 0;font-weight:600}
+body.adm main{max-width:980px}
+.ahome{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:0 12px}.ahome .gh{grid-column:1/-1}
+.rm{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;margin:0 0 8px;cursor:pointer}
+.rm .ic{font-size:1.4rem;width:32px;text-align:center;flex:0 0 32px}.rm b{display:block;font-size:1.02rem}.rm small{color:var(--mute);display:block;line-height:1.35}
+.rm .bd{margin-inline-start:auto;background:var(--err);color:#fff;border-radius:20px;min-width:26px;padding:1px 9px;text-align:center;font-weight:700;font-size:.9rem}
+.rm .bd.z{background:var(--line);color:var(--mute)}
+.ahead{display:flex;align-items:center;gap:10px;margin:2px 0 14px;flex-wrap:wrap}.ahead h2{margin:0;font-size:1.15rem}
+.ahead .back{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:7px 16px;font:inherit;cursor:pointer;font-weight:600}
+.gh{color:var(--mute);font-size:.85rem;font-weight:700;margin:16px 0 6px}
+details.cls{border:1.5px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 8px}
+details.cls>summary{list-style:none;cursor:pointer;padding:11px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+details.cls>summary::-webkit-details-marker{display:none}
+details.cls[open]>summary{border-bottom:1px solid var(--line)}details.cls .bd2{padding:4px 14px 14px}
+details.cls .off{opacity:.55}
+.g2,.g3,.gn{display:grid;gap:8px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}.gn{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.g2>*,.g3>*,.gn>*{min-width:0}.g2 input,.g3 input,.gn input,.g2 select,.g3 select,.gn textarea,.g3 textarea{width:100%;min-width:0;box-sizing:border-box}
+.sticky{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:16px 0 8px;margin-top:8px;z-index:3}
+.tm{font-size:.75rem;border:1px solid var(--line);border-radius:10px;padding:0 8px;color:var(--mute)}
+.srch{display:flex;gap:8px;margin-bottom:12px}.srch input{flex:1}
+.fl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fl a{font-size:.9rem}
 #print{display:none}
 @media print{body>*:not(#print){display:none!important}#print{display:block!important;color:#000;background:#fff;padding:20px}#print table{font-size:12pt}}
 </style>
@@ -102,7 +129,7 @@ select+.card,select+.hint{margin-top:12px}
 </div></header>
 <nav class="tabs" id="tabs" role="tablist"></nav>
 <main id="main"></main>
-<footer><a data-act="adminlink">·</a></footer>
+<footer><a class="shl" data-act="sharepage" id="shl"></a> <a data-act="adminlink">·</a></footer>
 <div id="print"></div>
 <script>
 "use strict";
@@ -143,7 +170,7 @@ function catLabel(id){const c=((S.cfg&&S.cfg.lists.cats)||[]).find(x=>x.id===id)
 function optLabel(list,fr){const x=(list||[]).find(o=>o.fr===fr);return x?(x[S.lang]||x.fr):fr}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
 /* ---------- الاتصال ---------- */
-const ADMA=new Set(['comp_list','comp_save','comp_new','comp_open','draw_get','draw_save','results_get','results_save','cfg_save','cfg_get','events_get','events_save','ann_save','upload_public','clubs_get','clubs_save','club_unlock','clubreq_decide','guest_new','users_get','users_save','users_del','pass_change','log_get','health','backup']);
+const ADMA=new Set(['comp_list','comp_save','comp_new','comp_open','draw_get','draw_save','results_get','results_save','cfg_save','cfg_get','events_get','events_save','ann_save','upload_public','clubs_get','clubs_save','club_unlock','clubreq_decide','guest_new','users_get','users_save','users_del','pass_change','log_get','health','backup','notes_get','notes_save','translate']);
 async function api(action,data={}){
   const body=Object.assign({action},data), adm=action.startsWith('a_')||ADMA.has(action);
   const tk=adm?(S.admin&&S.admin.token):(S.club&&S.club.token); if(tk)body.token=tk;
@@ -197,12 +224,78 @@ function readFile(inp,png){return new Promise((res,rej)=>{const f=inp.files&&inp
 function download(name,text){const b=new Blob(['﻿'+text],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 const csv=rows=>rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\r\n');
 function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(()=>toast('✓'),()=>prompt('Copy',t));prompt('Copy',t)}
+/* ---------- مساعدات جديدة ---------- */
+Object.assign(I,{
+share:['مشاركة','Partager','Share'],copied:['تم نسخ الرابط','Lien copié','Link copied'],share_page:['مشاركة هذه الصفحة','Partager cette page','Share this page'],
+course_dl:['مسار الشوط (PDF)','Parcours (PDF)','Course map (PDF)'],res_day:['نتائج اليوم {d}','Résultats du jour {d}','Day {d} results'],
+program:['البرنامج','Programme','Schedule'],start_at:['الانطلاق','Départ','Start'],notes_h:['ملاحظات','Informations','Notes'],classes_h:['الأشواط','Épreuves','Classes'],
+off_list:['الرسميون المعتمدون','Officiels agréés','Accredited officials'],off_new:['طلب إجازة جديدة','Nouvelle demande de licence','New licence request'],
+club_notes:['رسائل الرابطة','Messages de la ligue','Messages from the league'],new_b:['جديد','Nouveau','New'],code:['الكود','Code','Code'],
+dl_files:['الملفات','Fichiers','Files'],min:['دقيقة','min','min'],
+e_dup_height:['اسم أو رقم شوط مكرر.','Épreuve en double.','Duplicate class.'],e_translate_unavailable:['خدمة الترجمة غير متاحة الآن، اكتب يدويا.','Traduction indisponible, saisissez à la main.','Translation unavailable, type it manually.']
+});
+const FILEURL=id=>'https://drive.google.com/file/d/'+id+'/view',DLURL=id=>'https://drive.google.com/uc?export=download&id='+id;
+const UNIT={ar:'سم',fr:'cm',en:'cm'};
+function hName(x,lang){lang=lang||S.lang;if(!x)return'';const lb=x.label||{},t=lb[lang]||lb.ar||lb.fr||lb.en;if(t)return t;const u=UNIT[lang];if(x.min&&x.max)return x.min+'–'+x.max+' '+u;return /^\d+$/.test(x.h)?x.h+' '+u:x.h}
+const hFind=(id,hs)=>(hs||(S.cfg&&S.cfg.comp&&S.cfg.comp.heights)||[]).find(x=>String(x.h)===String(id));
+const hLab=(id,hs,lang)=>{const x=hFind(id,hs);return x?hName(x,lang):(/^\d+$/.test(String(id))?id+' '+UNIT[lang||S.lang]:String(id))};
+const activeHs=c=>(c.heights||[]).filter(h=>h.active!==false);
+const STAFFROLES=[
+ {ar:'رئيس لجنة التحكيم',fr:'Président du jury',en:'President of the jury',alt:['President of Jury']},
+ {ar:'حكم',fr:'Juge',en:'Judge'},
+ {ar:'رئيس المضيفين',fr:'Chef steward',en:'Chief steward',alt:['Chef steward']},
+ {ar:'ستيوارد',fr:'Steward',en:'Steward'},
+ {ar:'رئيس المسار',fr:'Chef de piste',en:'Chief course designer',alt:['Chef de piste']},
+ {ar:'مساعد رئيس المسار',fr:'Assistant chef de piste',en:'Assistant course designer'},
+ {ar:'رئيس اللجنة البيطرية',fr:'Chef du service vétérinaire',en:'Head of veterinary committee',alt:['Head of veterinary committee']},
+ {ar:'طبيب بيطري',fr:'Vétérinaire',en:'Veterinarian'},
+ {ar:'سكرتير المسابقة',fr:'Secrétaire de concours',en:'Competition secretary'},
+ {ar:'المذيع',fr:'Speaker',en:'Speaker'},
+ {ar:'مراقب الوقت',fr:'Chronométreur',en:'Timekeeper'},
+ {ar:'المندوب',fr:'Délégué',en:'Delegate'},
+ {ar:'رجل المضمار',fr:'Homme de piste',en:'Ring crew'}];
+function staffRole(role,lang){lang=lang||S.lang;const k=String(role||'').trim().toLowerCase();const x=STAFFROLES.find(r=>[r.ar,r.fr,r.en].concat(r.alt||[]).some(v=>v.toLowerCase()===k));return x?x[lang]:role}
+function roleLabel(fr,lang){lang=lang||S.lang;const r=((S.cfg&&S.cfg.settings&&S.cfg.settings.roles)||[]).find(x=>x.fr===fr);return r?(r[lang]||r.fr):fr}
+function wday(s,lang){if(!/^\d{4}-\d{2}-\d{2}/.test(s||''))return'';try{return new Date(s.slice(0,10)+'T12:00:00').toLocaleDateString({ar:'ar-DZ',fr:'fr-FR',en:'en-GB'}[lang||S.lang],{weekday:'long'})}catch(e){return''}}
+function addDays(s,n){if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return'';const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+function shareUrl(h){return location.origin+location.pathname+(h?'#'+h:'')}
+async function shareLink(h,title){const u=shareUrl(h);if(navigator.share){try{await navigator.share({title:title||document.title,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}copyText(u);toast(L('copied'))}
+/* ---------- تصدير Excel حقيقي (بدون مكتبات) ---------- */
+const CRCT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zipStore(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+ const w16=(a,v)=>a.push(v&255,(v>>8)&255),w32=(a,v)=>a.push(v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255);
+ files.forEach(f=>{const nm=enc.encode(f.name),d=enc.encode(f.text),crc=crc32(d),h=[];
+  w32(h,0x04034b50);w16(h,20);w16(h,0x0800);w16(h,0);w16(h,0);w16(h,0x21);w32(h,crc);w32(h,d.length);w32(h,d.length);w16(h,nm.length);w16(h,0);
+  parts.push(new Uint8Array(h),nm,d);
+  const c=[];w32(c,0x02014b50);w16(c,20);w16(c,20);w16(c,0x0800);w16(c,0);w16(c,0);w16(c,0x21);w32(c,crc);w32(c,d.length);w32(c,d.length);w16(c,nm.length);w16(c,0);w16(c,0);w16(c,0);w16(c,0);w32(c,0);w32(c,off);cd.push(new Uint8Array(c),nm);
+  off+=h.length+nm.length+d.length});
+ const cdl=cd.reduce((s,x)=>s+x.length,0),e=[];w32(e,0x06054b50);w16(e,0);w16(e,0);w16(e,files.length);w16(e,files.length);w32(e,cdl);w32(e,off);w16(e,0);
+ return new Blob(parts.concat(cd,[new Uint8Array(e)]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function xlsxBlob(rows,sheet,rtl){
+ const X=s=>String(s==null?'':s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const col=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+ const nc=rows.reduce((m,r)=>Math.max(m,r.length),1),w=[];for(let j=0;j<nc;j++)w[j]=Math.min(45,Math.max(8,...rows.map(r=>String(r[j]==null?'':r[j]).length+2)));
+ const sd=rows.map((r,i)=>`<row r="${i+1}">${r.map((v,j)=>{const ref=col(j)+(i+1);return typeof v==='number'&&isFinite(v)?`<c r="${ref}"><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"${i===0?' s="1"':''}><is><t xml:space="preserve">${X(v)}</t></is></c>`}).join('')}</row>`).join('');
+ const N='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ const nameX=X(String(sheet||'Sheet1').replace(/[\[\]:*?\/\\]/g,' ').slice(0,31)||'Sheet1');
+ return zipStore([
+  {name:'[Content_Types].xml',text:H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+  {name:'_rels/.rels',text:H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+  {name:'xl/workbook.xml',text:H+`<workbook ${N} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${nameX}" sheetId="1" r:id="rId1"/></sheets></workbook>`},
+  {name:'xl/_rels/workbook.xml.rels',text:H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+  {name:'xl/styles.xml',text:H+`<styleSheet ${N}><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`},
+  {name:'xl/worksheets/sheet1.xml',text:H+`<worksheet ${N}><sheetViews><sheetView workbookViewId="0"${rtl?' rightToLeft="1"':''}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${w.map((x,j)=>`<col min="${j+1}" max="${j+1}" width="${x}" customWidth="1"/>`).join('')}</cols><sheetData>${sd}</sheetData></worksheet>`}])}
+function saveBlob(n,b){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2500)}
+function exportMenu(name,rows,sheet){const m=modal(`<h2>تحميل: ${esc(sheet||name)}</h2><button class="btn" id="xx">Excel (.xlsx)</button><button class="btn alt" id="xc">CSV</button><button class="btn alt" data-act="closemodal">إلغاء</button>`);
+ $('#xx',m).onclick=()=>{saveBlob(name+'.xlsx',xlsxBlob(rows,sheet||name,true));m.remove()};$('#xc',m).onclick=()=>{download(name+'.csv',csv(rows));m.remove()}}
+function setPath(o,p,v){const k=p.split('.');let t=o;for(let i=0;i<k.length-1;i++){if(t[k[i]]==null)t[k[i]]=isNaN(k[i+1])?{}:[];t=t[k[i]]}t[k[k.length-1]]=v}
 /* ---------- الواجهة العامة ---------- */
 const nm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 const TABS=()=>['home','events','results','reg','club','off','contact'].concat(S.admin?['admin']:[]);
 const TABL={home:'tab_home',events:'tab_events',results:'tab_results',reg:'tab_reg',club:'tab_club',off:'tab_off',contact:'tab_contact',admin:'tab_admin'};
 function head(){
-  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
+  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';document.documentElement.setAttribute('translate','no');document.body.classList.toggle('adm',S.tab==='admin');
   $('#langs').innerHTML=[['ar','العربية'],['fr','Français'],['en','English']].map(([k,l])=>`<button data-act="lang" data-v="${k}" aria-pressed="${S.lang===k}">${l}</button>`).join('');
   const id=(S.cfg&&S.cfg.identity)||{name:{}},nmv=id.name||{};
   $('#n1').textContent=nmv.ar||'رابطة ولاية الجزائر للفروسية';$('#n2').textContent=nmv.fr||'Ligue Algéroise Équestre';$('#n3').textContent=nmv.en||'Algiers Equestrian League';
@@ -212,33 +305,45 @@ function head(){
   $('#who').innerHTML=w.join(' ');
   $('#tabs').innerHTML=TABS().map(t=>`<button role="tab" data-act="tab" data-v="${t}" aria-selected="${S.tab===t}">${esc(L(TABL[t]))}</button>`).join('');
   const an=(S.cfg&&S.cfg.announcements)||[];$('#banner').innerHTML=an.length?`<div class="banner">${an.map(a=>esc(lv(a))).join(' · ')}</div>`:'';
+  const sl=$('#shl');if(sl)sl.textContent=S.tab==='admin'?'':'🔗 '+L('share_page');
 }
 function main(h){$('#main').innerHTML=h;window.scrollTo(0,0)}
-function go(t){S.tab=t;head();render()}
+const PUBTABS=['home','events','results','reg','club','off','contact','admin'];
+function parseHash(){let h='';try{h=decodeURIComponent(location.hash.replace(/^#/,''))}catch(e){}const p=h.split('/');return{tab:p[0],sub:p[1]||''}}
+function route(){const{tab,sub}=parseHash();let t=tab;S.evId='';if(t==='event'){t='events';S.evId=sub}if(!PUBTABS.includes(t))t='home';S.tab=t;if(t==='admin')S.sub=sub||'home';head();render()}
+function go(t,sub){const h=t+(sub?'/'+sub:'');if(location.hash.replace(/^#/,'')===h)route();else location.hash=h}
 function render(){const v={home:vHome,events:vEvents,results:vResults,reg:vReg,club:vClub,off:vOff,contact:vContact,admin:vAdmin}[S.tab];if(!S.cfg){main(`<div class="box no">${esc(L('e_net'))}</div><button class="btn" data-act="reload">${esc(L('refresh'))}</button>`);return}v()}
 const dayLbl=(c,d)=>L('day')+' '+d+(c['day'+d]?' · '+fmtD(c['day'+d]):'');
 function compStatus(c){if(!c)return'';return c.isOpen?`<span class="tag accepted">${esc(L('open_now'))}</span>`:`<span class="tag rejected">${esc(L('closed'))}</span>`}
+function compInfo(c){let h='';const info=c.info||{},st=info.start||{},ds=c.days.filter(d=>st[d]),notes=info.notes||[];
+ if(ds.length||notes.length)h+=`<div class="card"><h3>${esc(L('program'))}</h3>${ds.map(d=>`<div class="kv"><b>${esc(dayLbl(c,d))}</b><span>${esc(L('start_at'))} ${esc(st[d])}</span></div>`).join('')}${notes.map(n=>`<div class="noteb">${esc(lv(n)).replace(/\n/g,'<br>')}</div>`).join('')}</div>`;
+ if(c.heights.length)h+=`<div class="card"><h3>${esc(L('classes_h'))}</h3>${c.heights.map(x=>{const meta=[x.time?esc(L('start_at'))+' '+esc(x.time):'',x.dur?esc(x.dur)+' '+esc(L('min')):'',x.fee?esc(x.fee)+' '+esc(L('da'))+' '+esc(L('per_entry')):'',x.prize?esc(x.prize):''].filter(Boolean).join(' · ');
+   return `<div class="item"><div><b>${esc(hName(x))}</b>${meta?'<small>'+meta+'</small>':''}</div>${x.course?`<a class="dlb" href="${DLURL(x.course)}" target="_blank" rel="noopener">⬇ ${esc(L('course_dl'))}</a>`:''}</div>`}).join('')}</div>`;
+ const rf=c.resfiles||{},rk=Object.keys(rf);
+ if(rk.length)h+=`<div class="card"><h3>${esc(L('tab_results'))}</h3>${rk.map(d=>`<a class="dlb" href="${DLURL(rf[d].id)}" target="_blank" rel="noopener">⬇ ${esc(fmt(L('res_day'),{d}))}</a>`).join('')}</div>`;
+ if(c.staff&&c.staff.length)h+=`<div class="card"><h3>${esc(L('staff'))}</h3>${c.staff.map(x=>`<div class="kv"><b>${esc(staffRole(x.role))}</b><span>${esc(x.name)}</span></div>`).join('')}</div>`;
+ return h}
 function vHome(){
   const c=S.cfg.comp,lg=S.cfg.league||{};let h='';
-  if(c){h+=`<div class="event"><b>${esc(L('home_next'))}</b>${esc(lv(c.name))}<br><small>${c.days.map(d=>esc(dayLbl(c,d))).join(' · ')}</small>${c.deadline?`<br><small>${esc(L('deadline'))}: ${esc(fmtD(c.deadline))}</small>`:''}<br>${compStatus(c)}</div>`;
+  if(c){h+=`<div class="event"><b>${esc(L('home_next'))}</b>${esc(lv(c.name))}<br><small>${c.days.map(d=>{const w=wday(c['day'+d]);return esc(dayLbl(c,d))+(w?' · '+esc(w):'')}).join('<br>')}</small>${c.deadline?`<br><small>${esc(L('deadline'))}: ${esc(fmtD(c.deadline))}</small>`:''}<br>${compStatus(c)}</div>`;
     if(S.cfg.stats)h+=`<p class="hint" id="stats">${esc(fmt(L('count_stat'),{r:S.cfg.stats.riders,c:S.cfg.stats.clubs}))}</p>`;
-    const hs=c.heights.filter(x=>x.fee!=null&&x.fee>0||x.prize);
-    if(hs.length)h+=`<div class="card"><h3>${esc(L('fees'))} / ${esc(L('prizes'))}</h3>${hs.map(x=>`<div class="kv"><b>${esc(x.h)} ${esc(L('cm'))}</b><span>${x.fee?esc(x.fee)+' '+esc(L('da'))+' '+esc(L('per_entry')):''} ${x.prize?'· '+esc(x.prize):''}</span></div>`).join('')}</div>`;
-    if(c.staff&&c.staff.length)h+=`<div class="card"><h3>${esc(L('staff'))}</h3>${c.staff.map(x=>`<div class="kv"><b>${esc(x.role)}</b><span>${esc(x.name)}</span></div>`).join('')}</div>`;
+    h+=compInfo(c);
     h+=`<button class="btn" data-act="tab" data-v="reg">${esc(L('home_reg'))}</button>`;
   }else h+=`<div class="box info">${esc(L('home_none'))}</div>`;
   const rows=[[L('founded'),lg.founded],[L('president'),lg.president],[L('phone'),lg.phone],[L('email'),lg.email],[L('address'),lv(lg.address)]].filter(r=>r[1]);
-  if(lv(lg.about)||rows.length)h+=`<h2>${esc(L('about'))}</h2><div class="card">${lv(lg.about)?`<p>${esc(lv(lg.about)).replace(/\n/g,'<br>')}</p>`:''}${rows.map(r=>`<div class="kv"><b>${esc(r[0])}</b><span dir="auto">${esc(r[1])}</span></div>`).join('')}</div>`;
+  if(lv(lg.about)||rows.length)h+=`<h2>${esc(L('about'))}</h2><div class="card">${lv(lg.about)?`<p>${esc(lv(lg.about)).replace(/\n/g,'<br>')}</p>`:''}${rows.map(r=>`<div class="kv"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}</div>`;
   main(h)}
-function vEvents(){const e=S.cfg.events||[];main(e.length?e.map(x=>`<div class="ev">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:''}<div><h3>${esc(lv(x.title))}</h3><small>${esc(x.date)}${x.place?' · '+esc(x.place):''}</small><p>${esc(lv(x.desc)).replace(/\n/g,'<br>')}</p></div></div>`).join(''):`<div class="box info">${esc(L('ev_none'))}</div>`)}
+function vEvents(){const e=S.cfg.events||[];main(e.length?e.map(x=>`<div class="ev" id="ev_${esc(x.id)}">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:''}<div><h3>${esc(lv(x.title))}</h3><small>${esc(x.date)}${x.place?' · '+esc(x.place):''}</small><p>${esc(lv(x.desc)).replace(/\n/g,'<br>')}</p><button class="sm" data-act="shareev" data-id="${esc(x.id)}">🔗 ${esc(L('share'))}</button></div></div>`).join(''):`<div class="box info">${esc(L('ev_none'))}</div>`);
+  if(S.evId){const el=document.getElementById('ev_'+S.evId);if(el){el.classList.add('hl');setTimeout(()=>el.scrollIntoView({block:'center'}),60)}}}
 async function vResults(id){
   main(`<p class="hint">${esc(L('loading'))}</p>`);const r=await api('results_pub',{comp:id||S.resId||''});if(!r.ok){main(`<div class="box no">${esc(errMsg(r))}</div>`);return}
   S.resId=r.comp;let h='';
   if(r.comps.length>1)h+=`<label>${esc(L('res_comp'))}</label><select data-act="rescomp">${r.comps.map(c=>`<option value="${esc(c.id)}" ${c.id===r.comp?'selected':''}>${esc(lv(c.name))}</option>`).join('')}</select>`;
+  if(S.cfg.comp&&r.comp===S.cfg.comp.id)h+=dayResFiles();
   if(r.pdf)h+=`<p><a class="sm" href="${esc(r.pdf)}" target="_blank" rel="noopener">${esc(L('res_pdf'))}</a></p>`;
   if(!r.sections.length&&!r.startlists.length)h+=`<div class="box info">${esc(L('res_none'))}</div>`;
   r.sections.forEach(s=>{h+=`<h2 dir="auto">${esc(s.title)}</h2><div class="scroll"><table class="podium">${s.rows.map(w=>`<tr><td>${esc(w.rank)}</td><td><b>${esc(w.rider)}</b><br><small>${esc(w.horse)} · ${esc(w.club)}</small></td><td>${esc(w.score)}${w.prize?'<br><small>'+esc(w.prize)+'</small>':''}</td></tr>`).join('')}</table></div>`});
-  if(r.startlists.length){h+=`<h2>${esc(L('res_start'))}</h2>`;r.startlists.forEach(s=>{h+=`<h3>${esc(L('day'))} ${esc(s.day)} · ${esc(s.h)} ${esc(L('cm'))}</h3><div class="scroll"><table>${s.rows.map(w=>`<tr><td>${w.n}</td><td>${esc(w.rider)}</td><td>${esc(w.horse)}</td><td>${esc(w.club)}</td></tr>`).join('')}</table></div>`})}
+  if(r.startlists.length){h+=`<h2>${esc(L('res_start'))}</h2>`;r.startlists.forEach(s=>{h+=`<h3>${esc(L('day'))} ${esc(s.day)} · ${esc(hLab(s.h))}</h3><div class="scroll"><table>${s.rows.map(w=>`<tr><td>${w.n}</td><td>${esc(w.rider)}</td><td>${esc(w.horse)}</td><td>${esc(w.club)}</td></tr>`).join('')}</table></div>`})}
   const st=r.standings;if(st&&(st.riders.length||st.clubs.length)){h+=`<h2>${esc(L('res_rank'))} <small>${esc(st.season)}</small></h2><div class="sub"><button class="chip" data-act="stand" data-v="riders" aria-pressed="true">${esc(L('res_riders'))}</button><button class="chip" data-act="stand" data-v="clubs" aria-pressed="false">${esc(L('res_clubs'))}</button></div>`;
     ['riders','clubs'].forEach((k,i)=>{h+=`<div class="scroll" id="st_${k}" ${i?'hidden':''}><table>${st[k].map((x,j)=>`<tr><td>${j+1}</td><td><b>${esc(x.name)}</b>${x.club?'<br><small>'+esc(x.club)+'</small>':''}</td><td>${x.pts} ${esc(L('pts'))}</td></tr>`).join('')}</table></div>`})}
   main(h)}
@@ -253,12 +358,13 @@ const newSub=()=>'s'+Date.now()+Math.random().toString(36).slice(2,8);
 function saveDraft(){ls.set(draftKey(),S.R)}
 const emptyRider=()=>({nom:'',cheval:'',cat:'',j1:'',j2:'',j3:''});
 function needCat(name){if(!name)return false;const r=(S.me.riders||[]).find(x=>nm(x.first+' '+x.last)===nm(name)||nm(x.last+' '+x.first)===nm(name));return !(r&&r.dob)}
+function pickRow(f,list){return list.length?`<div class="pick" data-f="${f}" hidden></div>`:''}
 function riderCard(i){const c=S.cfg.comp,r=S.R.riders[i],cats=S.cfg.lists.cats;
   return `<div class="rider" data-i="${i}"><div class="rh"><b>${esc(L('rider_n'))} ${i+1}</b>${S.R.riders.length>1?`<button class="del" data-act="delrider" data-i="${i}">${esc(L('del'))}</button>`:''}</div>
-  <label>${esc(L('rider_name'))}</label><input data-f="nom" list="dl_r" value="${esc(r.nom)}" dir="ltr" autocomplete="off" autocapitalize="words">${latinHint()}
-  <label>${esc(L('horse_name'))}</label><input data-f="cheval" list="dl_h" value="${esc(r.cheval)}" dir="ltr" autocomplete="off" autocapitalize="words">
+  <label>${esc(L('rider_name'))}</label><input data-f="nom" list="dl_r" value="${esc(r.nom)}" dir="ltr" autocomplete="off" autocapitalize="words">${pickRow('nom',S.me.riders.map(x=>x.first+' '+x.last))}${latinHint()}
+  <label>${esc(L('horse_name'))}</label><input data-f="cheval" list="dl_h" value="${esc(r.cheval)}" dir="ltr" autocomplete="off" autocapitalize="words">${pickRow('cheval',S.me.horses.map(x=>x.name))}
   <div class="catw" ${needCat(r.nom)?'':'hidden'}><label>${esc(L('cat'))}</label><select data-f="cat"><option value="">${esc(L('cat_pick'))}</option>${cats.map(x=>`<option value="${esc(x.id)}" ${r.cat===x.id?'selected':''}>${esc(x[S.lang]||x.ar)}</option>`).join('')}</select></div>
-  <label>${esc(L('days_h'))}</label><div class="days">${c.days.map(d=>`<div class="day"><span>${esc(dayLbl(c,d))}</span><select data-f="j${d}"><option value="">${esc(L('not_in'))}</option>${c.heights.map(h=>`<option value="${esc(h.h)}" ${r['j'+d]===h.h?'selected':''}>${esc(h.h)} ${esc(L('cm'))}${h.fee?' · '+h.fee+' '+L('da'):''}</option>`).join('')}</select></div>`).join('')}</div>
+  <label>${esc(L('days_h'))}</label><div class="days">${c.days.map(d=>`<div class="day"><span>${esc(dayLbl(c,d))}</span><select data-f="j${d}"><option value="">${esc(L('not_in'))}</option>${c.heights.map(h=>`<option value="${esc(h.h)}" ${r['j'+d]===h.h?'selected':''}>${esc(hName(h))}${h.fee?' · '+h.fee+' '+L('da'):''}</option>`).join('')}</select></div>`).join('')}</div>
   <div class="err"></div></div>`}
 function limitLocal(list){const c=S.cfg.comp,hc={},rc={};const feed=(r,chk)=>{for(const d of c.days){const h=r['j'+d];if(!h)continue;const kh=nm(r.cheval||r.horse)+'|'+d+'|'+h,kr=nm(r.nom||r.rider)+'|'+d+'|'+h;hc[kh]=(hc[kh]||0)+1;rc[kr]=(rc[kr]||0)+1;if(!chk)continue;const lim=(c.heights.find(x=>x.h===h)||{}).limit||0;
   if(lim&&hc[kh]>lim)return{code:'limit',kind:'horse',name:r.cheval,day:d,h,n:lim};if(rc[kr]>c.riderMax)return{code:'limit',kind:'rider',name:r.nom,day:d,h,n:c.riderMax}}};
@@ -281,7 +387,7 @@ async function vReg(){
     <p class="hint">${esc(L('add_hint'))}</p><div id="riders">${S.R.riders.map((_,i)=>riderCard(i)).join('')}</div><button class="add" data-act="addrider">${esc(L('add_rider'))}</button><div id="regerr"></div><button class="btn" data-act="review">${esc(L('review'))}</button></div>`}
   h+=myRegs();main(h)}
 function myRegs(){const c=S.cfg.comp,rs=S.me.regs||[];if(!rs.length)return'';const rq={};(S.me.requests||[]).forEach(q=>{if(q.status==='pending')rq[q.reg]=1});
-  return `<h2>${esc(L('my_regs'))} <small>${rs.length} ${esc(L('entries'))}</small></h2><div class="card">${rs.map(r=>`<div class="item"><div><b dir="ltr">${esc(r.rider)}</b> / <span dir="ltr">${esc(r.horse)}</span><small>${esc(catLabel(r.cat))} · ${c.days.filter(d=>r['j'+d]).map(d=>esc(L('day'))+' '+d+': '+esc(r['j'+d])+' '+esc(L('cm'))).join(' · ')}</small></div>${rq[r.id]?`<span class="tag pending">${esc(L('req_pending'))}</span>`:`<div class="btns"><button class="sm" data-act="chhorse" data-id="${esc(r.id)}">${esc(L('change_horse'))}</button><button class="del" data-act="wd" data-id="${esc(r.id)}">${esc(L('withdraw'))}</button></div>`}</div>`).join('')}</div>`}
+  return `<h2>${esc(L('my_regs'))} <small>${rs.length} ${esc(L('entries'))}</small></h2><div class="card">${rs.map(r=>`<div class="item"><div><b dir="ltr">${esc(r.rider)}</b> / <span dir="ltr">${esc(r.horse)}</span><small>${esc(catLabel(r.cat))} · ${c.days.filter(d=>r['j'+d]).map(d=>esc(L('day'))+' '+d+': '+esc(hLab(r['j'+d]))).join(' · ')}</small></div>${rq[r.id]?`<span class="tag pending">${esc(L('req_pending'))}</span>`:`<div class="btns"><button class="sm" data-act="chhorse" data-id="${esc(r.id)}">${esc(L('change_horse'))}</button><button class="del" data-act="wd" data-id="${esc(r.id)}">${esc(L('withdraw'))}</button></div>`}</div>`).join('')}</div>`}
 function collectR(){S.R.resp=$('#resp').value.trim();S.R.tel=$('#tel').value.trim();saveDraft()}
 function reviewReg(){
   const c=S.cfg.comp,st=S.cfg.settings,guest=S.club.club.isGuest;collectR();$$('.rider').forEach(x=>x.classList.remove('bad'));$$('.rider .err').forEach(x=>x.textContent='');$('#regerr').innerHTML='';
@@ -297,7 +403,7 @@ function reviewReg(){
     for(const d of c.days){const h=r['j'+d];if(!h)continue;const k=nm(r.nom)+'|'+nm(r.cheval)+'|'+d+'|'+h;if(seen[k]||(S.me.regs||[]).some(x=>nm(x.rider)===nm(r.nom)&&nm(x.horse)===nm(r.cheval)&&x['j'+d]===h))return fail(i,fmt(L('e_dup_entry'),{name:r.nom}));seen[k]=1}}
   const lim=limitLocal(S.R.riders);if(lim){const i=S.R.riders.findIndex(r=>nm(r.nom)===nm(lim.name)||nm(r.cheval)===nm(lim.name));return fail(Math.max(i,0),errMsg(lim))}
   let fee=0;S.R.riders.forEach(r=>c.days.forEach(d=>{const h=c.heights.find(x=>x.h===r['j'+d]);if(h)fee+=h.fee||0}));
-  const m=modal(`<h2>${esc(L('review'))}</h2>${S.R.riders.map(r=>`<div class="card"><b dir="ltr">${esc(r.nom)}</b> / <span dir="ltr">${esc(r.horse||r.cheval)}</span><br><small>${r.cat?esc(catLabel(r.cat))+' · ':''}${c.days.filter(d=>r['j'+d]).map(d=>esc(L('day'))+' '+d+': '+esc(r['j'+d])+' '+esc(L('cm'))).join(' · ')}</small></div>`).join('')}${c.showFees?`<div class="box ok">${esc(L('total'))}: ${fee} ${esc(L('da'))}</div>`:''}<div class="box no" id="rverr" hidden></div><button class="btn" id="rvok">${esc(L('confirm'))}</button><button class="btn alt" data-act="closemodal">${esc(L('edit_more'))}</button>`);
+  const m=modal(`<h2>${esc(L('review'))}</h2>${S.R.riders.map(r=>`<div class="card"><b dir="ltr">${esc(r.nom)}</b> / <span dir="ltr">${esc(r.horse||r.cheval)}</span><br><small>${r.cat?esc(catLabel(r.cat))+' · ':''}${c.days.filter(d=>r['j'+d]).map(d=>esc(L('day'))+' '+d+': '+esc(hLab(r['j'+d]))).join(' · ')}</small></div>`).join('')}${c.showFees?`<div class="box ok">${esc(L('total'))}: ${fee} ${esc(L('da'))}</div>`:''}<div class="box no" id="rverr" hidden></div><button class="btn" id="rvok">${esc(L('confirm'))}</button><button class="btn alt" data-act="closemodal">${esc(L('edit_more'))}</button>`);
   $('#rvok',m).onclick=async()=>{const b=$('#rvok',m);b.disabled=true;b.textContent=L('loading');
     const r=await api('register',{comp:c.id,resp:S.R.resp,tel:S.R.tel,sub:S.R.sub,riders:S.R.riders});b.disabled=false;b.textContent=L('confirm');
     if(r.ok){m.remove();ls.del(draftKey());S.R=null;await loadCfg();toast(fmt(L('sent_ok'),{n:r.count}));S.regDone=r;vReg()}
@@ -309,21 +415,28 @@ async function vClub(){
   if(!S.club){main(`<h2>${esc(L('tab_club'))}</h2>`+loginHtml());bindLogin();return}
   main(`<p class="hint">${esc(L('loading'))}</p>`);if(!await loadMe()){go('club');return}
   const m=S.me,cl=m.club,L2=S.cfg.lists;
-  let h=`<h2>${esc(L('cs_member'))} <small>${esc(L('season'))} ${esc(m.membership.season)}</small></h2><div class="card"><div class="item"><div><b>${esc(cl.name)}</b><small>${esc(cl.email||'—')} · ${esc(cl.phone||'—')}</small></div><div>${m.membership.ok?`<span class="tag accepted">${esc(L('member_ok'))}</span>`:`<span class="tag pending">${esc(L('member_renew'))}</span>`}<br>${licTag(m.membership.lic)}</div></div><button class="btn alt" data-act="editclub">${esc(m.membership.ok?L('edit'):L('member_renew'))}</button>`;
+  let h=clubTop(m)+`<h2>${esc(L('cs_member'))} <small>${esc(L('season'))} ${esc(m.membership.season)}</small></h2><div class="card"><div class="item"><div><b>${esc(cl.name)}</b><small>${esc(cl.email||'—')} · ${esc(cl.phone||'—')}</small></div><div>${m.membership.ok?`<span class="tag accepted">${esc(L('member_ok'))}</span>`:`<span class="tag pending">${esc(L('member_renew'))}</span>`}<br>${licTag(m.membership.lic)}</div></div><button class="btn alt" data-act="editclub">${esc(m.membership.ok?L('edit'):L('member_renew'))}</button>`;
   if(m.due)h+=`<div class="kv"><b>${esc(L('cs_dues'))}</b><span>${m.due.fee} ${esc(L('da'))}</span><b>${esc(L('cs_paid'))}</b><span>${m.due.paid} ${esc(L('da'))}</span></div>`;
-  h+=`</div><h2>${esc(L('cs_riders'))} <small>${m.riders.length}</small></h2><div class="card">${m.riders.map(r=>`<div class="item"><div><b dir="ltr">${esc(r.first)} ${esc(r.last)}</b><small>${esc(fmtD(r.dob))}${r.complete?'':' · '+esc(L('incomplete'))}</small></div><div>${licTag(r.lic)}<div class="btns"><button class="sm" data-act="rider" data-id="${esc(r.id)}">${esc(L('edit'))}</button><button class="del" data-act="delr" data-id="${esc(r.id)}">${esc(L('del'))}</button></div></div></div>`).join('')||`<p class="hint">${esc(L('none_yet'))}</p>`}</div><button class="add" data-act="rider">+ ${esc(L('cs_riders'))}</button>`;
-  h+=`<h2>${esc(L('cs_horses'))} <small>${m.horses.length}</small></h2><div class="card">${m.horses.map(r=>`<div class="item"><div><b dir="ltr">${esc(r.name)}</b><small>${esc(r.year==='<2000'?L('h_before'):r.year)} · ${esc(optLabel(L2.coats,r.coat))} · ${esc(optLabel(L2.breeds,r.breed))}${r.complete?'':' · '+esc(L('incomplete'))}</small></div><div>${licTag(r.lic)}<div class="btns"><button class="sm" data-act="horse" data-id="${esc(r.id)}">${esc(L('edit'))}</button><button class="del" data-act="delh" data-id="${esc(r.id)}">${esc(L('del'))}</button></div></div></div>`).join('')||`<p class="hint">${esc(L('none_yet'))}</p>`}</div><button class="add" data-act="horse">+ ${esc(L('cs_horses'))}</button>`;
+  h+=`</div><h2>${esc(L('cs_riders'))} <small>${m.riders.length}</small></h2><div class="card">${m.riders.map(r=>`<div class="item"><div><b dir="ltr">${esc(r.first)} ${esc(r.last)}</b><small>${r.code?'<span dir="ltr">'+esc(r.code)+'</span> · ':''}${esc(fmtD(r.dob))}${r.complete?'':' · '+esc(L('incomplete'))}</small></div><div>${licTag(r.lic)}<div class="btns"><button class="sm" data-act="rider" data-id="${esc(r.id)}">${esc(L('edit'))}</button><button class="del" data-act="delr" data-id="${esc(r.id)}">${esc(L('del'))}</button></div></div></div>`).join('')||`<p class="hint">${esc(L('none_yet'))}</p>`}</div><button class="add" data-act="rider">+ ${esc(L('cs_riders'))}</button>`;
+  h+=`<h2>${esc(L('cs_horses'))} <small>${m.horses.length}</small></h2><div class="card">${m.horses.map(r=>`<div class="item"><div><b dir="ltr">${esc(r.name)}</b><small>${r.code?'<span dir="ltr">'+esc(r.code)+'</span> · ':''}${esc(r.year==='<2000'?L('h_before'):r.year)} · ${esc(optLabel(L2.coats,r.coat))} · ${esc(optLabel(L2.breeds,r.breed))}${r.complete?'':' · '+esc(L('incomplete'))}</small></div><div>${licTag(r.lic)}<div class="btns"><button class="sm" data-act="horse" data-id="${esc(r.id)}">${esc(L('edit'))}</button><button class="del" data-act="delh" data-id="${esc(r.id)}">${esc(L('del'))}</button></div></div></div>`).join('')||`<p class="hint">${esc(L('none_yet'))}</p>`}</div><button class="add" data-act="horse">+ ${esc(L('cs_horses'))}</button>`;
   main(h)}
 function editClub(){const cl=S.me.club;askForm({title:L('cs_member'),fields:[{k:'email',l:L('club_email'),t:'email',val:cl.email,req:1},{k:'phone',l:L('club_phone'),t:'tel',val:cl.phone},{k:'file',l:L('accred')+' '+L('opt'),t:'file'}],submit:v=>api('club_save',v),done:()=>{toast('✓');vClub()}})}
 function riderForm(id){const r=id?S.me.riders.find(x=>x.id===id):{};askForm({title:L('cs_riders'),fields:[{k:'first',l:L('first'),val:r.first,req:1,latin:1,max:40},{k:'last',l:L('last'),val:r.last,req:1,latin:1,max:40},{k:'dob',l:L('dob'),t:'dob',val:r.dob,req:1},{k:'docType',l:L('doc_type'),t:'select',val:r.docType||'id',opts:[{v:'id',l:L('doc_id')},{v:'birth',l:L('doc_birth')}]},{k:'file',l:L('doc_file')+' '+L('opt'),t:'file'}],submit:v=>api('rider_save',Object.assign({id},v)),done:()=>{toast('✓');vClub()}})}
 function horseForm(id){const r=id?S.me.horses.find(x=>x.id===id):{},y0=new Date().getFullYear(),L2=S.cfg.lists,ys=[];for(let y=y0;y>=2000;y--)ys.push({v:String(y),l:String(y)});ys.push({v:'before2000',l:L('h_before')});
   askForm({title:L('cs_horses'),fields:[{k:'name',l:L('horse_name'),val:r.name,req:1,latin:1,latn:1,max:60},{k:'year',l:L('h_year'),t:'select',val:r.year==='<2000'?'before2000':r.year,opts:ys},{k:'coat',l:L('h_coat'),t:'select',val:r.coat,opts:L2.coats.map(x=>({v:x.fr,l:x[S.lang]||x.fr}))},{k:'sex',l:L('h_sex'),t:'select',val:r.sex,opts:[{v:'Mâle',l:L('h_male')},{v:'Femelle',l:L('h_female')}]},{k:'breed',l:L('h_breed'),t:'select',val:r.breed,opts:L2.breeds.map(x=>({v:x.fr,l:x[S.lang]||x.fr}))},{k:'file',l:L('h_book')+' '+L('opt'),t:'file'}],submit:v=>api('horse_save',Object.assign({id},v)),done:()=>{toast('✓');vClub()}})}
 /* ---------- الرسميون والاتصال ---------- */
-function vOff(){const st=S.cfg.settings,roles=st.roles;
-  main(`<h2>${esc(L('tab_off'))}</h2><div class="card"><p>${esc(L('off_intro'))}</p><div id="of"></div></div>`);
+function vOff(){const st=S.cfg.settings,roles=st.roles,offs=S.cfg.officials||[];let h=`<h2>${esc(L('tab_off'))}</h2>`;
+  if(offs.length){const g={};offs.forEach(o=>(g[o.role]=g[o.role]||[]).push(o.name));const known=roles.map(r=>r.fr),extra=Object.keys(g).filter(k=>known.indexOf(k)<0);
+    h+=`<h2>${esc(L('off_list'))}</h2><div class="card">${roles.map(r=>r.fr).concat(extra).filter(k=>g[k]).map(k=>`<h3>${esc(roleLabel(k))} <small>${g[k].length}</small></h3><div class="nl">${g[k].map(n=>`<span dir="ltr">${esc(n)}</span>`).join('')}</div>`).join('')}</div>`}
+  h+=`<h2>${esc(L('off_new'))}</h2><div class="card"><p>${esc(L('off_intro'))}</p><div id="of"></div></div>`;main(h);
   const fields=[{k:'first',l:L('first'),req:1,latin:1,max:40},{k:'last',l:L('last'),req:1,latin:1,max:40},{k:'dob',l:L('dob'),t:'dob',req:1},{k:'role',l:L('role'),t:'select',opts:roles.map(r=>({v:r.fr,l:r[S.lang]||r.fr}))},{k:'phone',l:L('phone'),t:'tel',req:1},{k:'email',l:L('email'),t:'email',req:1},{k:'idFile',l:L('doc_file'),t:'file',req:1},{k:'diplomaFile',l:L('diploma')+' '+L('opt'),t:'file'}];
   if(st.officialsCode)fields.push({k:'code',l:L('off_code'),req:1});
   const o={fields,ok:L('send'),submit:v=>api('official_apply',v),done:(r,root)=>{root.innerHTML=`<div class="box ok">${esc(L('off_ok'))}</div>`}};$('#of').innerHTML=formHtml(o);bindForm($('#of'),o)}
+function clubTop(m){let h='';const cm=m.clubMsg;if(cm&&cm.show!==false&&lv(cm))h+=`<div class="box info" style="margin-top:0">${esc(lv(cm)).replace(/\n/g,'<br>')}</div>`;
+  const key='lae_seen_'+m.club.code,seen=ls.get(key,[]),ns=m.notes||[];
+  if(ns.length){h+=`<h2>${esc(L('club_notes'))}</h2><div class="card">${ns.map(n=>`<div class="noteb">${seen.indexOf(n.id+'|'+n.ts)<0?`<span class="newb">${esc(L('new_b'))}</span> `:''}${esc(lv(n)).replace(/\n/g,'<br>')}</div>`).join('')}</div>`;setTimeout(()=>ls.set(key,ns.map(n=>n.id+'|'+n.ts)),800)}
+  return h}
+function dayResFiles(){const c=S.cfg.comp;if(!c||!c.resfiles)return'';const rk=Object.keys(c.resfiles);return rk.length?`<div class="card">${rk.map(d=>`<a class="dlb" href="${DLURL(c.resfiles[d].id)}" target="_blank" rel="noopener">⬇ ${esc(fmt(L('res_day'),{d}))}</a>`).join('')}</div>`:''}
 function vContact(){const lg=S.cfg.league||{};
   main(`<h2>${esc(L('tab_contact'))}</h2>${lg.phone||lg.email||lv(lg.address)?`<div class="card">${[[L('phone'),lg.phone],[L('email'),lg.email],[L('address'),lv(lg.address)]].filter(r=>r[1]).map(r=>`<div class="kv"><b>${esc(r[0])}</b><span dir="auto">${esc(r[1])}</span></div>`).join('')}</div>`:''}<div class="card"><div id="cf"></div></div>`);
   const o={fields:[{k:'name',l:L('ct_name'),req:1,max:100},{k:'email',l:L('email'),t:'email',req:1},{k:'phone',l:L('phone')+' '+L('opt'),t:'tel'},{k:'msg',l:L('ct_msg'),t:'textarea',req:1}],ok:L('send'),submit:v=>api('contact',v),done:(r,root)=>{root.innerHTML=`<div class="box ok">${esc(L('ct_ok'))}</div>`}};
@@ -332,16 +445,47 @@ function newClubForm(){askForm({title:L('new_club'),fields:[{k:'name',l:L('tab_c
 /* ---------- الإدارة ---------- */
 const PERML={view:'عرض',dl_all:'تحميل الكل',dl_one:'تحميل جدول',docs:'رؤية الوثائق',review:'قبول/رفض',content:'المحتوى',competition:'المسابقة',onbehalf:'تسجيل نيابة',clubs:'النوادي',results:'النتائج',payments:'الدفعات'};
 const has=p=>S.admin&&S.admin.admin.perms.includes(p);
-const ASUBS=[['overview','نظرة عامة','view'],['tables','الجداول','view'],['requests','الطلبات','onbehalf'],['review','المراجعة','docs|review'],['clubs','النوادي','clubs'],['comp','المسابقة','competition'],['draw','القرعة','view'],['results','النتائج','results'],['content','المحتوى','content|competition'],['users','المستخدمون','owner'],['maint','الصيانة','owner']];
+const ASUBS=[
+['comp','إعدادات المسابقة','competition','🏇','الأيام، الأشواط، البرنامج، الطاقم، النتائج','المسابقة'],
+['overview','نظرة عامة','view','📊','المشاركات، الرسوم، الدفعات','المسابقة'],
+['tables','الجداول','view','📋','قوائم المشاركين لكل شوط','التسجيلات'],
+['draw','القرعة','view','🎲','ترتيب الانطلاق','التسجيلات'],
+['results','النتائج','results','🏆','إدخال ونشر النتائج','التسجيلات'],
+['requests','الطلبات','onbehalf','✉️','سحب/تغيير حصان، تسجيل نيابة','التسجيلات'],
+['clubs','النوادي','clubs','🏠','قائمة النوادي، كلمات السر، الانخراط','الأعضاء'],
+['review','الفرسان والخيول','docs|review','🧑‍🦱','مراجعة وقبول، بحث بالرمز','الأعضاء'],
+['officials','الرسميون','docs|review','🎖️','المقبولون ورموزهم، الصفات','الأعضاء'],
+['notes','الإعلانات والرسائل','content','📢','شريط الموقع، رسائل للأندية','الموقع'],
+['events','الأحداث','content','📅','أحداث الموقع العام','الموقع'],
+['content','المحتوى والقوائم','content|competition','📝','الاسم، الرابطة، النصوص، القوائم','الموقع'],
+['users','المستخدمون','owner','👥','المساعدون والصلاحيات','الإعدادات'],
+['maint','الصيانة','owner','🛠️','حالة النظام، نسخة احتياطية','الإعدادات']];
 const okSub=p=>p==='owner'?S.admin.admin.role==='owner':p.split('|').some(has);
 const A=async(a,d,msg)=>{const r=await api(a,d);if(!r.ok){toast(errMsg(r));return r}if(msg)toast(msg);return r};
 const dayName=d=>'اليوم '+d;
 async function vAdmin(){
   if(!S.admin){main(`<h2>الإدارة</h2><div class="card"><form id="af"><label>المستخدم</label><input id="au" dir="ltr" autocomplete="username"><label>كلمة السر</label><input id="ap" type="password" dir="ltr" autocomplete="current-password"><div class="box no" id="ae" hidden></div><button class="btn">دخول</button></form></div>`);
-    $('#af').addEventListener('submit',async e=>{e.preventDefault();const r=await api('login_admin',{user:$('#au').value,pass:$('#ap').value});if(r.ok){S.admin={token:r.token,admin:r.admin};ls.set('lae_a',S.admin);S.sub='overview';head();render()}else{const x=$('#ae');x.hidden=false;x.textContent=errMsg(r)}});return}
-  const subs=ASUBS.filter(s=>okSub(s[2]));if(!subs.find(s=>s[0]===S.sub))S.sub=subs[0][0];
-  main(`<div class="sub">${subs.map(s=>`<button class="chip" data-act="sub" data-v="${s[0]}" aria-pressed="${S.sub===s[0]}">${s[1]}</button>`).join('')}<button class="chip" data-act="adminlogout">خروج</button></div><div id="asub"><p class="hint">${esc(L('loading'))}</p></div>`);
-  await ({overview:aOverview,tables:aTables,requests:aRequests,review:aReview,clubs:aClubs,comp:aComp,draw:aDraw,results:aResults,content:aContent,users:aUsers,maint:aMaint})[S.sub]()}
+    $('#af').addEventListener('submit',async e=>{e.preventDefault();const r=await api('login_admin',{user:$('#au').value,pass:$('#ap').value});if(r.ok){S.admin={token:r.token,admin:r.admin};ls.set('lae_a',S.admin);S.sub='home';head();render()}else{const x=$('#ae');x.hidden=false;x.textContent=errMsg(r)}});return}
+  const subs=ASUBS.filter(s=>okSub(s[2])),cur=subs.find(s=>s[0]===S.sub);
+  if(!cur){await aHome(subs);return}
+  main(`<div class="ahead"><button class="back" data-act="sub" data-v="home">← رجوع</button><h2>${cur[3]} ${cur[1]}</h2></div><div id="asub"><p class="hint">${esc(L('loading'))}</p></div>`);
+  await ({overview:aOverview,tables:aTables,requests:aRequests,review:aReview,clubs:aClubs,comp:aComp,draw:aDraw,results:aResults,content:aContent,users:aUsers,maint:aMaint,officials:aOfficials,notes:aNotes,events:aEvents})[S.sub]()}
+async function aHome(subs){
+  main(`<div class="ahead"><h2>الإدارة</h2><button class="back" data-act="adminlogout">خروج</button></div><div id="ahp"></div>`);
+  let pend=null;if(has('view')){const ov=await api('a_overview',{});if(ov.ok)pend=ov.pending}
+  const bd={review:0,requests:0,clubs:0,officials:0};let h='';
+  const K=(pend&&pend.kinds)||{};
+  if(pend){const n=(K.rider||0)+(K.horse||0)+(K.club||0)+(K.official||0)+(pend.requests||0)+(pend.clubreq||0);
+    const rows=[['rider','فرسان','review'],['horse','خيول','review'],['official','رسميون','officials'],['club','انخراط نوادي','review'],['requests','طلبات سحب/تغيير','requests'],['clubreq','أندية جديدة','review']].map(([k,l,s])=>({k,l,s,n:k==='requests'?pend.requests:k==='clubreq'?pend.clubreq:K[k]})).filter(x=>x.n>0&&okSub((ASUBS.find(a=>a[0]===x.s)||[])[2]||''));
+    if(rows.length)h+=`<div class="gh">⏳ تحتاج قرارك</div><div class="ahome">${rows.map(x=>`<button class="rm" data-act="pendgo" data-k="${x.k}" data-v="${x.s}"><span class="ic">🔔</span><span><b>${x.l}</b></span><span class="bd">${x.n}</span></button>`).join('')}</div>`}
+  h=`<div class="srch"><input id="gsq" placeholder="🔍 بحث بالاسم أو الرمز (R-0001 · H-0001 · ST-0001)" autocomplete="off"><button class="sm" data-act="gsearch">بحث</button></div><div id="gsr"></div>`+h;
+  let g='';subs.forEach(s=>{if(s[5]!==g){if(g)h+='</div>';g=s[5];h+=`<div class="gh">${g}</div><div class="ahome">`}h+=`<button class="rm" data-act="sub" data-v="${s[0]}"><span class="ic">${s[3]}</span><span><b>${s[1]}</b><small>${s[4]}</small></span></button>`});h+='</div>';
+  $('#ahp').innerHTML=h;const q=$('#gsq');if(q)q.addEventListener('keydown',e=>{if(e.key==='Enter')ACT.gsearch()})}
+async function gSearch(){const q=nm($('#gsq').value);if(!q){$('#gsr').innerHTML='';return}
+  const ks=[['rider','فارس'],['horse','حصان'],['official','رسمي'],['club','نادي']].filter(k=>okSub('docs|review'));
+  const rs=await Promise.all(ks.map(k=>api('a_review_list',{kind:k[0],status:''})));let out=[];
+  rs.forEach((r,i)=>{if(r.ok)r.items.forEach(x=>{if(nm(x.title+' '+(x.code||'')+' '+x.id+' '+x.club).includes(q))out.push({k:ks[i],x})})});
+  $('#gsr').innerHTML=out.length?`<div class="card">${out.slice(0,40).map(o=>`<div class="item"><div><b dir="auto">${esc(o.x.title)}</b><small>${o.k[1]}${o.x.code?' · <span dir="ltr">'+esc(o.x.code)+'</span>':''} ${esc(o.x.club||'')}</small></div><button class="sm" data-act="pendgo" data-k="${o.k[0]}" data-v="review" data-q="${esc(o.x.title)}">فتح</button></div>`).join('')}</div>`:'<p class="hint">لا نتيجة.</p>'}
 const asub=h=>{const e=$('#asub');if(e)e.innerHTML=h};
 const hCm=h=>h+' سم';
 function regRows(ov){return ov.regs.filter(r=>r.status==='active')}
@@ -353,31 +497,33 @@ async function aOverview(){
   <div class="card"><div class="kv"><b>المشاركات</b><span>${rs.length}</span><b>النوادي</b><span>${cl.length}</span></div><div class="kv"><b>التسجيل</b><span>${c.isOpen?'<span class="tag accepted">مفتوح</span>':'<span class="tag rejected">مغلق</span>'} ${c.deadline?'آخر أجل: '+esc(fmtD(c.deadline)):''}</span></div>${c.showFees||tot?`<div class="kv"><b>الرسوم</b><span>${tot} دج</span><b>المدفوع</b><span>${paid} دج</span></div>`:''}
   <div class="kv"><b>بانتظار</b><span>مراجعة: ${ov.pending.review} · طلبات: ${ov.pending.requests} · انخراط: ${ov.pending.clubreq}</span></div></div><div class="btns">`;
   if(has('competition')&&c.id===(S.cfg.comp&&S.cfg.comp.id))h+=`<button class="sm ok" data-act="toggleopen" data-v="${c.open?0:1}">${c.open?'إيقاف التسجيل يدويا':'فتح التسجيل'}</button>`;
-  if(has('dl_all')||has('dl_one'))h+=`<button class="sm" data-act="dlall">تحميل Excel (الكل)</button>`;
+  if(has('dl_all')||has('dl_one'))h+=`<button class="sm" data-act="dlall">⬇ تحميل (Excel / CSV)</button>`;
   if(has('view'))h+=`<button class="sm" data-act="wa">مشاركة واتساب</button>`;
   h+=`</div><h2>النوادي</h2><div class="scroll"><table><tr><th>النادي</th><th>مشاركات</th><th>الرسوم</th><th>مدفوع</th><th>الباقي</th><th></th></tr>${ov.clubs.filter(x=>x.n>0||x.paid).map(x=>`<tr><td>${esc(x.name)}</td><td>${x.n}</td><td>${x.fee}</td><td>${x.paid}</td><td>${x.balance}</td><td><button class="sm" data-act="receipt" data-id="${esc(x.code)}">إيصال</button>${has('payments')?`<button class="sm ok" data-act="pay" data-id="${esc(x.code)}">+ دفعة</button>`:''}</td></tr>`).join('')}</table></div>`;
   if(ov.payments.length&&has('payments'))h+=`<h2>الدفعات</h2><div class="card">${ov.payments.map(p=>`<div class="item"><div>${esc((ov.clubs.find(x=>x.code===p.club)||{}).name)} · <b>${esc(p.amount)} دج</b><small>${esc(fmtD(p.ts))} ${esc(p.note)}</small></div><button class="del" data-act="paydel" data-id="${esc(p.id)}">حذف</button></div>`).join('')}</div>`;
   asub(h)}
 const sortRegs=rs=>rs.slice().sort((a,b)=>a.clubName.localeCompare(b.clubName)||a.rider.localeCompare(b.rider));
-function allCsv(){const ov=S.ov,c=ov.comp;return csv([['النادي','المسؤول','الهاتف','الفارس','الحصان','الفئة'].concat(c.days.map(d=>'اليوم '+d))].concat(sortRegs(regRows(ov)).map(r=>[r.clubName,r.resp,r.tel,r.rider,r.horse,r.cat].concat(c.days.map(d=>r['j'+d]?r['j'+d]+' cm':'')))))}
-function waText(){const ov=S.ov,c=ov.comp,rs=regRows(ov);let t=`*${lv(c.name)}*\n`+`${rs.length} مشاركة · ${ov.clubs.filter(x=>x.n>0).length} نوادي\n`;c.days.forEach(d=>c.heights.forEach(h=>{const n=rs.filter(r=>r['j'+d]===h.h).length;if(n)t+=`${dayName(d)} · ${h.h} سم: ${n}\n`}));return t}
+function allRows(){const ov=S.ov,c=ov.comp;return [['النادي','المسؤول','الهاتف','رمز الفارس','الفارس','رمز الحصان','الحصان','الفئة'].concat(c.days.map(d=>'اليوم '+d))].concat(sortRegs(regRows(ov)).map(r=>[r.clubName,r.resp,r.tel,r.rcode||'',r.rider,r.hcode||'',r.horse,r.cat].concat(c.days.map(d=>r['j'+d]?hLab(r['j'+d],c.heights,'ar'):''))))}
+function waText(){const ov=S.ov,c=ov.comp,rs=regRows(ov);let t=`*${lv(c.name)}*\n`+`${rs.length} مشاركة · ${ov.clubs.filter(x=>x.n>0).length} نوادي\n`;c.days.forEach(d=>c.heights.forEach(h=>{const n=rs.filter(r=>r['j'+d]===h.h).length;if(n)t+=`${dayName(d)} · ${hName(h,'ar')}: ${n}\n`}));return t}
 /* الجداول */
 async function aTables(){
-  const ov=S.ov=await A('a_overview',{comp:S.ovComp||''});if(!ov.ok||!ov.comp)return;const c=ov.comp;S.tb=S.tb||{day:c.days[0],h:c.heights[0].h};if(!c.days.includes(+S.tb.day))S.tb.day=c.days[0];
+  const ov=S.ov=await A('a_overview',{comp:S.ovComp||''});if(!ov.ok||!ov.comp)return;const c=ov.comp;S.tb=S.tb||{day:c.days[0],h:activeHs(c)[0].h};if(!c.days.includes(+S.tb.day))S.tb.day=c.days[0];if(!hFind(S.tb.h,c.heights))S.tb.h=activeHs(c)[0].h;
   const rs=sortRegs(regRows(ov).filter(r=>r['j'+S.tb.day]===S.tb.h)),cats=S.cfg.lists.cats;
-  asub(`<div class="row"><select data-act="tbday">${c.days.map(d=>`<option value="${d}" ${+S.tb.day===d?'selected':''}>${dayName(d)}</option>`).join('')}</select><select data-act="tbh">${c.heights.map(h=>`<option ${S.tb.h===h.h?'selected':''} value="${esc(h.h)}">${esc(h.h)} سم</option>`).join('')}</select></div><h2>${rs.length} مشاركة</h2><div class="scroll"><table><tr><th>#</th><th>الفارس</th><th>الحصان</th><th>النادي</th><th>الفئة</th><th></th></tr>${rs.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.rider)}</td><td>${esc(r.horse)}</td><td>${esc(r.clubName)}</td><td>${has('review')?`<select data-act="regcat" data-id="${esc(r.id)}">${cats.map(x=>`<option value="${esc(x.id)}" ${x.id===r.cat?'selected':''}>${esc(x.id)}</option>`).join('')}</select>`:esc(r.cat)}</td><td>${has('onbehalf')?`<button class="del" data-act="regwd" data-id="${esc(r.id)}">سحب</button>`:''}</td></tr>`).join('')}</table></div><div class="btns">${has('dl_one')||has('dl_all')?`<button class="sm" data-act="dlone">تحميل هذا الجدول</button>`:''}<button class="sm" data-act="printtb">طباعة</button>${has('onbehalf')?`<button class="sm ok" data-act="onbehalf">+ تسجيل نيابة عن نادي</button>`:''}</div>`)}
-function tableCsv(){const ov=S.ov;return csv([['#','الفارس','الحصان','النادي','الفئة']].concat(sortRegs(regRows(ov).filter(r=>r['j'+S.tb.day]===S.tb.h)).map((r,i)=>[i+1,r.rider,r.horse,r.clubName,r.cat])))}
+  asub(`<div class="row"><select data-act="tbday">${c.days.map(d=>`<option value="${d}" ${+S.tb.day===d?'selected':''}>${dayName(d)}</option>`).join('')}</select><select data-act="tbh">${c.heights.filter(h=>h.active!==false||h.h===S.tb.h).map(h=>`<option ${S.tb.h===h.h?'selected':''} value="${esc(h.h)}">${esc(hName(h,'ar'))}</option>`).join('')}</select></div><h2>${rs.length} مشاركة</h2><div class="scroll"><table><tr><th>#</th><th>الفارس</th><th>الحصان</th><th>النادي</th><th>الفئة</th><th></th></tr>${rs.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.rider)}<small dir="ltr"> ${esc(r.rcode||'')}</small></td><td>${esc(r.horse)}<small dir="ltr"> ${esc(r.hcode||'')}</small></td><td>${esc(r.clubName)}</td><td>${has('review')?`<select data-act="regcat" data-id="${esc(r.id)}">${cats.map(x=>`<option value="${esc(x.id)}" ${x.id===r.cat?'selected':''}>${esc(x.id)}</option>`).join('')}</select>`:esc(r.cat)}</td><td>${has('onbehalf')?`<button class="del" data-act="regwd" data-id="${esc(r.id)}">سحب</button>`:''}</td></tr>`).join('')}</table></div><div class="btns">${has('dl_one')||has('dl_all')?`<button class="sm" data-act="dlone">تحميل هذا الجدول</button>`:''}<button class="sm" data-act="printtb">طباعة</button>${has('onbehalf')?`<button class="sm ok" data-act="onbehalf">+ تسجيل نيابة عن نادي</button>`:''}</div>`)}
+function tableRows(){const ov=S.ov;return [['#','رمز الفارس','الفارس','رمز الحصان','الحصان','النادي','الفئة']].concat(sortRegs(regRows(ov).filter(r=>r['j'+S.tb.day]===S.tb.h)).map((r,i)=>[i+1,r.rcode||'',r.rider,r.hcode||'',r.horse,r.clubName,r.cat]))}
 function onBehalf(){const c=S.ov.comp,cats=S.cfg.lists.cats;
   const f=[{k:'club',l:'النادي',t:'select',opts:S.ov.clubs.map(x=>({v:x.code,l:x.code+' - '+x.name}))},{k:'resp',l:L('resp'),req:1},{k:'tel',l:L('tel'),t:'tel',req:1},{k:'nom',l:L('rider_name'),req:1,latin:1},{k:'cheval',l:L('horse_name'),req:1,latin:1,latn:1},{k:'cat',l:'الفئة (إن لم يعرف تاريخ الميلاد)',t:'select',opts:[{v:'',l:'—'}].concat(cats.map(x=>({v:x.id,l:x.id})))}];
-  c.days.forEach(d=>f.push({k:'j'+d,l:dayName(d),t:'select',opts:[{v:'',l:L('not_in')}].concat(c.heights.map(h=>({v:h.h,l:h.h+' سم'})))}));
+  c.days.forEach(d=>f.push({k:'j'+d,l:dayName(d),t:'select',opts:[{v:'',l:L('not_in')}].concat(activeHs(c).map(h=>({v:h.h,l:hName(h,'ar')})))}));
   askForm({title:'تسجيل نيابة عن نادي',fields:f,submit:v=>api('a_onbehalf',{club:v.club,comp:c.id,resp:v.resp,tel:v.tel,sub:newSub(),riders:[{nom:v.nom,cheval:v.cheval,cat:v.cat,j1:v.j1||'',j2:v.j2||'',j3:v.j3||''}]}),done:()=>{toast('✓');aTables()}})}
 /* الطلبات */
 async function aRequests(){const r=await A('a_requests');if(!r.ok)return;const cr=await A('a_review_list',{kind:'clubreq',status:'pending'});
   asub(`<h2>طلبات السحب/تغيير الحصان</h2><div class="card">${r.items.map(q=>`<div class="item"><div><b>${esc(q.club)}</b><small>${q.type==='withdraw'?'سحب':'تغيير الحصان إلى '+esc(q.newHorse)} · ${esc(q.rider)} / ${esc(q.horse)}</small></div><div class="btns"><button class="sm ok" data-act="reqd" data-id="${esc(q.id)}" data-v="1">موافقة</button><button class="del" data-act="reqd" data-id="${esc(q.id)}" data-v="0">رفض</button></div></div>`).join('')||'<p class="hint">لا توجد طلبات.</p>'}</div>`+(cr.ok&&cr.items.length&&has('clubs')?`<p class="box warn">طلبات انخراط جديدة: ${cr.items.length} (تبويب المراجعة)</p>`:''))}
 /* المراجعة */
 const KINDS=[['rider','الفرسان'],['horse','الخيول'],['club','انخراط النوادي'],['official','الرسميون'],['clubreq','أندية جديدة']];
-async function aReview(){S.rk=S.rk||'rider';S.rs=S.rs||'pending';const r=await A('a_review_list',{kind:S.rk,status:S.rs==='all'?'':S.rs});if(!r.ok)return;
-  asub(`<div class="sub">${KINDS.map(k=>`<button class="chip" data-act="rk" data-v="${k[0]}" aria-pressed="${S.rk===k[0]}">${k[1]}</button>`).join('')}</div><select data-act="rst">${[['pending','قيد المراجعة'],['accepted','مقبول'],['rejected','مرفوض'],['all','الكل']].map(x=>`<option value="${x[0]}" ${S.rs===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select><p class="hint">موسم ${esc(r.year)}</p><div class="card">${r.items.map(i=>`<div class="item"><div><b dir="auto">${esc(i.title)}</b><small>${esc(i.sub)} ${esc(i.club)} ${i.complete==='FALSE'?'· ناقص':''}</small></div><div>${licTag(i.lic)}<div class="btns">${has('docs')&&i.hasDoc?`<button class="sm" data-act="viewdoc" data-id="${esc(i.id)}" data-w="1">الوثيقة</button>`:''}${has('docs')&&i.hasDoc2?`<button class="sm" data-act="viewdoc" data-id="${esc(i.id)}" data-w="2">الشهادة</button>`:''}${has('review')?(S.rk==='clubreq'?`<button class="sm ok" data-act="creq" data-id="${esc(i.id)}" data-v="1">قبول</button><button class="del" data-act="creq" data-id="${esc(i.id)}" data-v="0">رفض</button>`:`<button class="sm ok" data-act="dec" data-id="${esc(i.id)}" data-v="accepted">قبول</button><button class="del" data-act="dec" data-id="${esc(i.id)}" data-v="rejected">رفض</button>`):''}</div></div></div>`).join('')||'<p class="hint">لا شيء.</p>'}</div>${has('review')?`<button class="btn alt" data-act="digest">إرسال ملخص القرارات للنوادي بالبريد</button>`:''}`)}
+async function aReview(){S.rk=S.rk||'rider';S.rs=S.rs||'pending';const r=await A('a_review_list',{kind:S.rk,status:S.rs==='all'?'':S.rs});if(!r.ok)return;S.rv=r;
+  asub(`<div class="sub">${KINDS.map(k=>`<button class="chip" data-act="rk" data-v="${k[0]}" aria-pressed="${S.rk===k[0]}">${k[1]}</button>`).join('')}</div><div class="srch"><input id="rq" placeholder="🔍 اسم / رمز / نادي" value="${esc(S.q||'')}" autocomplete="off"><select data-act="rst">${[['pending','قيد المراجعة'],['accepted','مقبول'],['rejected','مرفوض'],['all','الكل']].map(x=>`<option value="${x[0]}" ${S.rs===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div><p class="hint">موسم ${esc(r.year)}</p><div class="card" id="rvl"></div>${has('review')?`<button class="btn alt" data-act="digest">إرسال ملخص القرارات للنوادي بالبريد</button>`:''}`);revList()}
+function revList(){const r=S.rv,q=nm(S.q||'');const it=r.items.filter(i=>!q||nm(i.title+' '+(i.code||'')+' '+i.id+' '+(i.club||'')).includes(q));
+  $('#rvl').innerHTML=it.map(i=>`<div class="item"><div><b dir="auto">${esc(i.title)}</b><small>${i.code?'<span dir="ltr">'+esc(i.code)+'</span> · ':''}${esc(i.sub)} ${esc(i.club)} ${i.complete==='FALSE'?'· ناقص':''}</small></div><div>${licTag(i.lic)}<div class="btns">${has('docs')&&i.hasDoc?`<button class="sm" data-act="viewdoc" data-id="${esc(i.id)}" data-w="1">الوثيقة</button>`:''}${has('docs')&&i.hasDoc2?`<button class="sm" data-act="viewdoc" data-id="${esc(i.id)}" data-w="2">الشهادة</button>`:''}${has('review')?(S.rk==='clubreq'?`<button class="sm ok" data-act="creq" data-id="${esc(i.id)}" data-v="1">قبول</button><button class="del" data-act="creq" data-id="${esc(i.id)}" data-v="0">رفض</button>`:`<button class="sm ok" data-act="dec" data-id="${esc(i.id)}" data-v="accepted">قبول</button><button class="del" data-act="dec" data-id="${esc(i.id)}" data-v="rejected">رفض</button>`):''}</div></div></div>`).join('')||'<p class="hint">لا شيء.</p>'}
 async function viewDoc(id,w){const r=await A('a_doc',{kind:S.rk,id,which:+w});if(!r.ok)return;const url=URL.createObjectURL(new Blob([Uint8Array.from(atob(r.b64),c=>c.charCodeAt(0))],{type:r.mime}));
   modal(r.mime==='application/pdf'?`<h2>PDF</h2><a class="btn" href="${url}" target="_blank" rel="noopener">فتح الملف</a>`:`<h2>الوثيقة</h2><img src="${url}" style="width:100%" alt=""><button class="btn alt" data-act="closemodal">إغلاق</button>`)}
 /* النوادي */
@@ -385,27 +531,58 @@ async function aClubs(){const r=await A('clubs_get');if(!r.ok)return;S.clubs=r.c
   asub(`<div class="btns"><button class="sm ok" data-act="clubnew">+ نادي جديد</button><button class="sm" data-act="guestnew">ضيف 099: اسم وكلمة سر جديدة</button><button class="sm" data-act="season">الموسم: ${esc(r.season)}</button></div><div class="card">${r.clubs.map(c=>`<div class="item"><div><b>${esc(c.code)} · ${esc(c.name)}</b><small dir="ltr">${esc(c.pass)} · ${esc(c.email||'—')} ${c.active==='FALSE'?'· موقوف':''} ${c.locked?'· 🔒 مقفل':''}</small>${c.isGuest==='TRUE'?'':licTag(c.lic)+'<small>موسم '+esc(c.season)+'</small>'}</div><div class="btns"><button class="sm" data-act="clubedit" data-id="${esc(c.code)}">تعديل</button><button class="sm" data-act="clubmsg" data-id="${esc(c.code)}">رسالة جاهزة</button>${c.locked?`<button class="sm ok" data-act="unlock" data-id="${esc(c.code)}">فك القفل</button>`:''}<button class="sm" data-act="clubimp" data-id="${esc(c.code)}">استيراد</button></div></div>`).join('')}</div>`)}
 const clubMsg=c=>`رابطة ولاية الجزائر للفروسية\nرقم ناديكم: ${c.code}\nكلمة السر: ${c.pass}\nالرابط: ${location.origin}${location.pathname}\n\nLigue Algéroise Équestre\nN° du club : ${c.code}\nMot de passe : ${c.pass}\nLien : ${location.origin}${location.pathname}`;
 /* المسابقة */
-async function aComp(){const lr=await A('comp_list');if(!lr.ok)return;const cp=lr.comps.find(x=>x.status==='active');S.ce=cp?JSON.parse(JSON.stringify(cp)):null;const st=S.cfg.settings;
-  let h='';if(cp){const c=S.ce;h+=`<div class="card"><h3>${esc(lv(cp.name))}</h3>
-  <label>الاسم (عربي)</label><input id="cn_ar" value="${esc(c.name.ar)}"><label>Nom (FR)</label><input id="cn_fr" dir="ltr" value="${esc(c.name.fr)}"><label>Name (EN)</label><input id="cn_en" dir="ltr" value="${esc(c.name.en)}">
-  <label>الأيام والتواريخ</label>${[1,2,3].map(d=>`<div class="day"><label class="ck"><input type="checkbox" id="cd${d}" ${c.days.includes(d)?'checked':''}>${dayName(d)}</label><input type="date" id="cdt${d}" value="${esc(c['day'+d]||'')}"></div>`).join('')}
-  <label>الارتفاعات (سم) · حد الحصان · الرسوم · الجائزة</label><div id="hts">${c.heights.map(hRow).join('')}</div><button class="sm" data-act="addh">+ ارتفاع</button>
-  <label>أقصى مشاركات للفارس في المباراة</label><input id="crm" type="number" min="1" value="${c.riderMax}">
-  <label>آخر أجل (تاريخ وساعة)</label><input id="cdl" type="datetime-local" value="${esc(c.deadline)}">
-  <label class="ck"><input type="checkbox" id="cop" ${c.open?'checked':''}>التسجيل مفتوح</label><label class="ck"><input type="checkbox" id="cfe" ${c.showFees?'checked':''}>إظهار الرسوم</label><label class="ck"><input type="checkbox" id="cpr" ${c.showPrizes?'checked':''}>إظهار الجوائز</label><label class="ck"><input type="checkbox" id="cct" ${c.showCount?'checked':''}>إظهار عداد المسجلين</label>
-  <label>الطاقم الرسمي</label><div id="stf">${(c.staff||[]).map(sRow).join('')}</div><button class="sm" data-act="adds">+ منصب</button><button class="sm" data-act="addsd">+ الطاقم الافتراضي</button>
-  <button class="btn" data-act="savecomp">حفظ المسابقة</button></div>`}
-  h+=`<div class="card"><h3>قواعد التسجيل</h3>${[['strictHorse','إلزام اختيار الحصان من قائمة النادي'],['strictRider','إلزام اختيار الفارس من قائمة النادي'],['licenseBlock','منع غير المرخّصين (وإلا تحذير فقط)'],['renewalBlock','منع النوادي غير المجدّدة']].map(([k,l])=>`<label class="ck"><input type="checkbox" data-act="setting" data-k="${k}" ${st[k]?'checked':''}>${l}</label>`).join('')}</div><button class="btn alt" data-act="compnew">مسابقة جديدة (تؤرشف الحالية)</button><p class="hint">المسابقات: ${lr.comps.map(x=>esc(lv(x.name))+(x.status==='active'?' ✓':'')).join(' · ')}</p>`;asub(h)}
-const hRow=h=>`<div class="row hr"><input placeholder="سم" value="${esc(h.h)}" data-hf="h" style="max-width:70px"><input placeholder="حد" type="number" value="${h.limit||''}" data-hf="limit" style="max-width:70px"><input placeholder="رسوم" type="number" value="${h.fee||''}" data-hf="fee" style="max-width:90px"><input placeholder="جائزة" value="${esc(h.prize||'')}" data-hf="prize"><button class="del" data-act="rmrow">×</button></div>`;
-const sRow=s=>`<div class="row sr"><input placeholder="المنصب" value="${esc(s.role||'')}" data-sf="role"><input placeholder="الاسم" value="${esc(s.name||'')}" data-sf="name"><button class="del" data-act="rmrow">×</button></div>`;
-async function saveComp(){const c=S.ce,v=id=>$('#'+id).value.trim();
-  const data={id:c.id,name:{ar:v('cn_ar'),fr:v('cn_fr'),en:v('cn_en')},days:[1,2,3].filter(d=>$('#cd'+d).checked),day1:v('cdt1'),day2:v('cdt2'),day3:v('cdt3'),riderMax:+v('crm')||3,deadline:v('cdl'),open:$('#cop').checked,showFees:$('#cfe').checked,showPrizes:$('#cpr').checked,showCount:$('#cct').checked,
-    heights:$$('.hr').map(r=>({h:$('[data-hf=h]',r).value,limit:$('[data-hf=limit]',r).value,fee:$('[data-hf=fee]',r).value,prize:$('[data-hf=prize]',r).value})),staff:$$('.sr').map(r=>({role:$('[data-sf=role]',r).value,name:$('[data-sf=name]',r).value}))};
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const newHid=()=>'k'+Math.floor(Math.random()*90000+10000);
+async function aComp(){const lr=await A('comp_list');if(!lr.ok)return;S.cl=lr.comps;const cp=lr.comps.find(x=>x.status==='active');S.ce=cp?JSON.parse(JSON.stringify(cp)):null;
+  S.ce&&(S.ce.info=S.ce.info||{},S.ce.info.start=S.ce.info.start||{},S.ce.info.notes=S.ce.info.notes||[],S.ce.resfiles=S.ce.resfiles||{},S.ce.staff=S.ce.staff||[],S.ce.heights.forEach(h=>{h.label=h.label||{ar:'',fr:'',en:''}}));
+  S.accOff=[];if(S.ce){const r=await api('a_review_list',{kind:'official',status:'accepted'});if(r.ok)S.accOff=r.items.map(x=>({code:x.code,name:x.title,role:(x.sub||'').split(' · ')[0]}));else S.accOff=(S.cfg.officials||[]).map(o=>({code:'',name:o.name,role:o.role}))}
+  if(S.ce&&S.ce.day1){const c=S.ce;if(c.days.includes(2)&&!c.day2)c.day2=addDays(c.day1,1);if(c.days.includes(3)&&!c.day3)c.day3=addDays(c.day2||c.day1,1)}
+  S.cOpen=S.cOpen||{g:1};compHub()}
+const dayIn=(d,c)=>`<div><label>${dayName(d)} <span class="tm wd" data-d="${d}">${esc(wday(c['day'+d],'ar'))}</span></label><input type="date" id="cdt${d}" data-p="ce.day${d}" value="${esc(c['day'+d]||'')}"></div>`;
+const tri=(p,o,lab)=>['ar','fr','en'].map(l=>`<div><label>${lab[l]}</label><input data-p="${p}.${l}" ${l==='ar'?'':'dir="ltr"'} value="${esc((o||{})[l]||'')}"></div>`).join('');
+const LB={ar:'عربي',fr:'Français',en:'English'};
+const sec=(k,t,body,badge)=>`<details class="cls" data-sec="${k}" ${S.cOpen[k]?'open':''}><summary><b>${t}</b>${badge?` <span class="tm">${badge}</span>`:''}</summary><div class="bd2">${body}</div></details>`;
+function hSum(h){const l=h.label||{};if(!(l.ar||l.fr||l.en||h.min||h.max)&&!/^\d+$/.test(h.h))return 'شوط جديد';return hName(h,'ar')}
+function clsRow(h,i){const n=S.ce.heights.length;return `<details class="cls ${h.active===false?'off':''}" data-hi="${i}" ${S.cOpen['h'+i]?'open':''}><summary><b>${esc(hSum(h))}</b>${h.active===false?'<span class="tm">متوقف</span>':''}${h.fee?`<span class="tm">${esc(h.fee)} دج</span>`:''}${h.time?`<span class="tm">${esc(h.time)}</span>`:''}${h.course?'<span class="tm">PDF</span>':''}</summary><div class="bd2">
+  <div class="gn">${tri('ce.heights.'+i+'.label',h.label,LB)}</div><button class="sm" data-act="trans" data-p="ce.heights.${i}.label">✨ اقتراح ترجمة</button>
+  <div class="g2"><div><label>من (سم، اختياري)</label><input type="number" inputmode="numeric" data-p="ce.heights.${i}.min" value="${esc(h.min||'')}"></div><div><label>إلى (سم، اختياري)</label><input type="number" inputmode="numeric" data-p="ce.heights.${i}.max" value="${esc(h.max||'')}"></div></div>
+  <div class="g3"><div><label>حد الحصان</label><input type="number" data-p="ce.heights.${i}.limit" value="${esc(h.limit||'')}"></div><div><label>الرسوم (دج)</label><input type="number" data-p="ce.heights.${i}.fee" value="${esc(h.fee||'')}"></div><div><label>الجائزة</label><input data-p="ce.heights.${i}.prize" value="${esc(h.prize||'')}"></div></div>
+  <div class="g2"><div><label>ساعة الانطلاق</label><input type="time" data-p="ce.heights.${i}.time" value="${esc(h.time||'')}"></div><div><label>المدة (دقيقة)</label><input type="number" data-p="ce.heights.${i}.dur" value="${esc(h.dur||'')}"></div></div>
+  <label class="ck"><input type="checkbox" data-p="ce.heights.${i}.active" data-re="1" ${h.active!==false?'checked':''}>الشوط نشط (غير النشط لا يظهر للنوادي)</label>
+  <div class="fl"><label>مخطط المسار (PDF للجميع)</label>${h.course?`<a href="${FILEURL(h.course)}" target="_blank" rel="noopener">فتح الملف الحالي</a> <label class="ck"><input type="checkbox" data-p="ce.heights.${i}.courseShow" ${h.courseShow!==false?'checked':''}>ظاهر</label> <button class="del" data-act="crsdel" data-i="${i}">حذف الملف</button>`:''}</div><input type="file" accept="application/pdf,image/*" data-act="crsup" data-i="${i}">
+  <div class="btns"><button class="sm" data-act="hmv" data-i="${i}" data-v="-1" ${i===0?'disabled':''}>↑</button><button class="sm" data-act="hmv" data-i="${i}" data-v="1" ${i===n-1?'disabled':''}>↓</button><button class="del" data-act="hdel" data-i="${i}">حذف الشوط</button></div></div></details>`}
+function staffRows(c){return (c.staff||[]).map((s,i)=>`<div class="card"><div class="g2"><div><label>المنصب</label><input list="dl_roles" data-p="ce.staff.${i}.role" value="${esc(s.role||'')}"></div><div><label>الاسم</label><input data-p="ce.staff.${i}.name" dir="ltr" value="${esc(s.name||'')}"></div></div>
+  <div class="fl"><select data-act="stpick" data-i="${i}"><option value="">— اختر من الرسميين المقبولين —</option>${S.accOff.map((o,j)=>`<option value="${j}" ${s.off&&s.off===o.code?'selected':''}>${esc((o.code?o.code+' · ':'')+o.name+' · '+o.role)}</option>`).join('')}</select>${s.off?`<span class="tm" dir="ltr">${esc(s.off)}</span>`:''}<button class="del" data-act="stdel" data-i="${i}">×</button></div></div>`).join('')}
+function compHub(){const c=S.ce,st=S.cfg.settings;
+  if(!c){asub(`<div class="box info">لا توجد مسابقة نشطة.</div><button class="btn" data-act="compnew">إنشاء مسابقة جديدة</button>`);return}
+  const keepScroll=window.scrollY;
+  let h=`<datalist id="dl_roles">${STAFFROLES.map(r=>`<option value="${esc(r.fr)}">`).join('')}</datalist>`;
+  h+=sec('g','معلومات عامة',`<div class="gn">${tri('ce.name',c.name,LB)}</div><button class="sm" data-act="trans" data-p="ce.name">✨ اقتراح ترجمة</button>
+   <div class="g2"><div><label>عدد الأيام</label><select data-act="ndays">${[1,2,3].map(n=>`<option ${c.days.length===n?'selected':''}>${n}</option>`).join('')}</select></div><div><label>أقصى مشاركات للفارس</label><input type="number" min="1" data-p="ce.riderMax" value="${esc(c.riderMax)}"></div></div>
+   <div class="g3">${c.days.map(d=>dayIn(d,c)).join('')}</div>
+   <label>آخر أجل للتسجيل</label><input type="datetime-local" data-p="ce.deadline" value="${esc(c.deadline||'')}">
+   ${[['open','التسجيل مفتوح'],['showFees','إظهار الرسوم'],['showPrizes','إظهار الجوائز'],['showCount','إظهار عداد المسجلين']].map(([k,l])=>`<label class="ck"><input type="checkbox" data-p="ce.${k}" ${c[k]?'checked':''}>${l}</label>`).join('')}`);
+  h+=sec('c','الأشواط',`${c.heights.map(clsRow).join('')}<button class="sm ok" data-act="hadd">+ شوط</button>`,c.heights.filter(x=>x.active!==false).length+' نشط');
+  h+=sec('p','البرنامج والملاحظات',`<div class="g3">${c.days.map(d=>`<div><label>${dayName(d)} · ساعة البدء</label><input type="time" data-p="ce.info.start.${d}" value="${esc((c.info.start||{})[d]||'')}"></div>`).join('')}</div>
+   ${c.info.notes.map((n,i)=>`<div class="card"><div class="gn">${['ar','fr','en'].map(l=>`<div><label>${LB[l]}</label><textarea data-p="ce.info.notes.${i}.${l}" ${l==='ar'?'':'dir="ltr"'}>${esc(n[l]||'')}</textarea></div>`).join('')}</div><div class="btns"><button class="sm" data-act="trans" data-p="ce.info.notes.${i}">✨ ترجمة</button><button class="del" data-act="ntdel" data-i="${i}">حذف</button></div></div>`).join('')}<button class="sm ok" data-act="ntadd">+ ملاحظة عامة</button>`);
+  h+=sec('s','الطاقم الرسمي',`${staffRows(c)}<div class="btns"><button class="sm ok" data-act="stadd">+ منصب</button><button class="sm" data-act="stdef">+ الطاقم المعتاد</button></div>`,(c.staff||[]).length||'');
+  h+=sec('r','نتائج الأيام (PDF)',`${c.days.map(d=>{const f=c.resfiles[d];return `<div class="card"><b>${dayName(d)}</b>${f?` <a href="${FILEURL(f.id)}" target="_blank" rel="noopener">${esc(f.name||'الملف')}</a> <label class="ck"><input type="checkbox" data-p="ce.resfiles.${d}.show" ${f.show!==false?'checked':''}>ظاهر للعموم</label> <button class="del" data-act="resdel" data-d="${d}">حذف</button>`:' <small class="hint">لا ملف</small>'}<input type="file" accept="application/pdf" data-act="resup" data-d="${d}"></div>`}).join('')}`);
+  h+=sec('t','قواعد التسجيل',[['strictHorse','إلزام اختيار الحصان من قائمة النادي'],['strictRider','إلزام اختيار الفارس من قائمة النادي'],['licenseBlock','منع غير المرخّصين (وإلا تحذير فقط)'],['renewalBlock','منع النوادي غير المجدّدة']].map(([k,l])=>`<label class="ck"><input type="checkbox" data-act="setting" data-k="${k}" ${st[k]?'checked':''}>${l}</label>`).join(''));
+  h+=sec('a','أرشفة / مسابقة جديدة',`<button class="btn alt" data-act="compnew">مسابقة جديدة (تؤرشف الحالية)</button><p class="hint">المسابقات: ${S.cl.map(x=>esc(lv(x.name))+(x.status==='active'?' ✓':'')).join(' · ')}</p>`);
+  h+=`<div class="sticky"><button class="btn" data-act="savecomp">💾 حفظ المسابقة</button></div>`;
+  asub(h);window.scrollTo(0,keepScroll)}
+async function upFile(inp){let f;try{f=await readFile(inp)}catch(e){toast(L('e_'+e));return null}if(!f)return null;const u=await A('upload_public',{file:f});return u.ok?u.id:null}
+async function saveComp(){const c=S.ce;
+  if(!String(c.name.ar||'').trim())return toast('اكتب اسم المسابقة بالعربية');
+  if(!c.heights.some(h=>h.active!==false))return toast('يجب شوط نشط واحد على الأقل');
+  const data={id:c.id,name:c.name,days:c.days,day1:c.day1||'',day2:c.day2||'',day3:c.day3||'',riderMax:+c.riderMax||3,deadline:c.deadline||'',open:c.open,showFees:c.showFees,showPrizes:c.showPrizes,showCount:c.showCount,
+   heights:c.heights.map(h=>({h:h.h,limit:h.limit,fee:h.fee,prize:h.prize,label:h.label,min:h.min||'',max:h.max||'',active:h.active!==false,course:h.course||'',courseShow:h.courseShow!==false,time:h.time||'',dur:h.dur||''})),
+   staff:(c.staff||[]).filter(s=>s.role&&s.name),info:{start:c.info.start,notes:c.info.notes.filter(n=>n.ar||n.fr||n.en)},resfiles:c.resfiles};
   const r=await A('comp_save',data,'تم الحفظ ✓');if(r.ok){await loadCfg();head()}}
 /* القرعة */
-async function aDraw(){const ov=S.ov=await A('a_overview',{});if(!ov.ok||!ov.comp)return;const c=ov.comp;S.dr=S.dr||{day:c.days[0],h:c.heights[0].h};if(!c.days.includes(+S.dr.day))S.dr.day=c.days[0];
+async function aDraw(){const ov=S.ov=await A('a_overview',{});if(!ov.ok||!ov.comp)return;const c=ov.comp;S.dr=S.dr||{day:c.days[0],h:activeHs(c)[0].h};if(!c.days.includes(+S.dr.day))S.dr.day=c.days[0];if(!hFind(S.dr.h,c.heights))S.dr.h=activeHs(c)[0].h;
   const r=await A('draw_get',{comp:c.id,day:S.dr.day,h:S.dr.h});if(!r.ok)return;S.drRows=r.rows;S.drPub=r.published;
-  asub(`<div class="row"><select data-act="drday">${c.days.map(d=>`<option value="${d}" ${+S.dr.day===d?'selected':''}>${dayName(d)}</option>`).join('')}</select><select data-act="drh">${c.heights.map(h=>`<option ${S.dr.h===h.h?'selected':''} value="${esc(h.h)}">${esc(h.h)} سم</option>`).join('')}</select></div><div id="drl"></div>${has('competition')?`<div class="btns"><button class="sm" data-act="shuffle">قرعة عشوائية</button><label class="ck"><input type="checkbox" id="drpub" ${r.published?'checked':''}>نشر قائمة الانطلاق</label></div><button class="btn" data-act="savedraw">حفظ</button>`:''}`);drawList()}
+  asub(`<div class="row"><select data-act="drday">${c.days.map(d=>`<option value="${d}" ${+S.dr.day===d?'selected':''}>${dayName(d)}</option>`).join('')}</select><select data-act="drh">${c.heights.filter(h=>h.active!==false||h.h===S.dr.h).map(h=>`<option ${S.dr.h===h.h?'selected':''} value="${esc(h.h)}">${esc(hName(h,'ar'))}</option>`).join('')}</select></div><div id="drl"></div>${has('competition')?`<div class="btns"><button class="sm" data-act="shuffle">قرعة عشوائية</button><label class="ck"><input type="checkbox" id="drpub" ${r.published?'checked':''}>نشر قائمة الانطلاق</label></div><button class="btn" data-act="savedraw">حفظ</button>`:''}`);drawList()}
 function drawList(){$('#drl').innerHTML=`<div class="card">${S.drRows.map((r,i)=>`<div class="item"><div><b>${i+1}.</b> ${esc(r.rider)} / ${esc(r.horse)}<small>${esc(r.club)}</small></div>${has('competition')?`<div class="btns"><button class="sm" data-act="mv" data-i="${i}" data-v="-1">↑</button><button class="sm" data-act="mv" data-i="${i}" data-v="1">↓</button></div>`:''}</div>`).join('')||'<p class="hint">لا مشاركات.</p>'}</div>`}
 /* النتائج */
 async function aResults(){const lr=await A('comp_list');if(!lr.ok)return;S.rcomp=S.rcomp||(lr.comps.find(x=>x.status==='active')||lr.comps[0]).id;
@@ -414,7 +591,7 @@ async function aResults(){const lr=await A('comp_list');if(!lr.ok)return;S.rcomp
 function resList(){$('#rsec').innerHTML=S.rsec.map((s,si)=>`<div class="card"><div class="row"><input placeholder="مثال: 80 سم اليوم 1 / Grand Prix" value="${esc(s.title)}" data-rs="${si}" data-f2="title"><label class="ck"><input type="checkbox" data-rs="${si}" data-f2="count" ${s.count!==false?'checked':''}>نقاط</label><button class="del" data-act="rmsec" data-i="${si}">×</button></div>${s.rows.map((w,ri)=>`<div class="row"><input style="max-width:46px" type="number" value="${esc(w.rank)}" data-rs="${si}.${ri}" data-f2="rank"><input list="dl_rr" placeholder="الفارس" value="${esc(w.rider)}" data-rs="${si}.${ri}" data-f2="rider"><input placeholder="الحصان" value="${esc(w.horse)}" data-rs="${si}.${ri}" data-f2="horse"><input placeholder="النادي" value="${esc(w.club)}" data-rs="${si}.${ri}" data-f2="club"><input style="max-width:80px" placeholder="نتيجة" value="${esc(w.score)}" data-rs="${si}.${ri}" data-f2="score"><input style="max-width:90px" placeholder="جائزة" value="${esc(w.prize)}" data-rs="${si}.${ri}" data-f2="prize"><button class="del" data-act="rmrow2" data-s="${si}" data-i="${ri}">×</button></div>`).join('')}<button class="sm" data-act="addwin" data-i="${si}">+ مرتبة</button></div>`).join('')}
 /* المحتوى */
 async function aContent(){const r=await A('cfg_get');if(!r.ok)return;S.cc=r;const B=(a,l,p)=>has(p)?`<button class="btn alt" data-act="${a}">${l}</button>`:'';
-  asub(`<h2>المحتوى</h2>${B('cid','اسم الرابطة والشعار','content')}${B('clg','معلومات الرابطة (الرئيسية/الاتصال)','content')}${B('cev','الأحداث','content')}${B('can','الإعلان العلوي','content')}${B('crl','صفات الرسميين ورمزهم','content')}${B('ctx','تعديل النصوص (3 لغات)','content')}<h2>القوائم</h2>${B('cls','الألوان، السلالات، الفئات العمرية، نقاط الترتيب','competition')}`)}
+  asub(`<h2>المحتوى</h2>${B('cid','اسم الرابطة والشعار','content')}${B('clg','معلومات الرابطة (الرئيسية/الاتصال)','content')}${B('crl','صفات الرسميين ورمزهم','content')}${B('ctx','تعديل النصوص (3 لغات)','content')}<h2>القوائم</h2>${B('cls','الألوان، السلالات، الفئات العمرية، نقاط الترتيب','competition')}`)}
 const lines=(a,f)=>a.map(f).join('\n');
 const eFields=e=>[['title_ar','العنوان (عربي)'],['title_fr','Titre (FR)'],['title_en','Title (EN)'],['date','التاريخ (نص حر)'],['place','المكان'],['desc_ar','الوصف (عربي)','textarea'],['desc_fr','Description (FR)','textarea'],['desc_en','Description (EN)','textarea']].map(x=>({k:x[0],l:x[1],t:x[2],val:e[x[0]]}));
 /* المستخدمون */
@@ -425,6 +602,21 @@ function userForm(u){const f=[{k:'name',l:'اسم المستخدم (حروف ل�
   askForm({title:u.id?'تعديل مساعد':'مساعد جديد',fields:f,submit:v=>api('users_save',{id:u.id,name:v.name,pass:v.pass,active:v.active,perms:S.us.all.filter(p=>v['p_'+p])}),done:()=>aUsers()})}
 async function aMaint(){const [h,l]=await Promise.all([A('health'),A('log_get')]);if(!h.ok)return;
   asub(`<h2>حالة النظام ${h.ok_all?'✅':'⚠️'}</h2><div class="card">${h.checks.map(c=>`<div class="item"><span>${c.ok?'🟢':'🔴'} ${esc(c.n)}</span><small>${esc(c.m)}</small></div>`).join('')}</div><button class="btn alt" data-act="backup">نسخة احتياطية الآن</button>${l.ok?`<h2>الأخطاء الأخيرة</h2><div class="scroll"><table>${l.errors.map(e=>`<tr><td>${esc(e.ts)}</td><td>${esc(e.where)}</td><td>${esc(e.msg)}</td></tr>`).join('')||'<tr><td>لا أخطاء</td></tr>'}</table></div><h2>سجل العمليات</h2><div class="scroll"><table>${l.log.map(e=>`<tr><td>${esc(e.ts)}</td><td>${esc(e.user)}</td><td>${esc(e.action)}</td><td>${esc(e.detail)}</td></tr>`).join('')}</table></div>`:''}`)}
+async function aNotes(){const [e,n,cf]=await Promise.all([A('events_get'),A('notes_get'),A('cfg_get')]);if(!e.ok||!n.ok||!cf.ok)return;S.cc=cf;
+  const cm=Object.assign({show:true,ar:'',fr:'',en:''},(cf.settings||{}).clubMsg||{});
+  S.ed={an:e.announcements.map(a=>({id:a.id,text_ar:a.text_ar,text_fr:a.text_fr,text_en:a.text_en,active:a.active!=='FALSE'})),nt:n.notes.map(x=>Object.assign({},x)),cm,clubs:n.clubs};notesView()}
+function notesView(){const E=S.ed;let h=`<div class="card"><h3>📢 شريط الموقع (يظهر لكل الزوار، حتى 10)</h3>${E.an.map((a,i)=>`<div class="card">${['ar','fr','en'].map(l=>`<label>${LB[l]}</label><input data-p="ed.an.${i}.text_${l}" ${l==='ar'?'':'dir="ltr"'} value="${esc(a['text_'+l]||'')}">`).join('')}<div class="btns"><label class="ck"><input type="checkbox" data-p="ed.an.${i}.active" ${a.active?'checked':''}>ظاهر</label><button class="sm" data-act="trans" data-p="ed.an.${i}" data-pre="text_">✨ ترجمة</button><button class="del" data-act="anDel" data-i="${i}">حذف</button></div></div>`).join('')||'<p class="hint">لا إعلانات.</p>'}
+  <div class="btns"><button class="sm ok" data-act="anAdd">+ إعلان</button><label class="ck"><input type="checkbox" id="anmail">أرسله بالبريد للنوادي</label></div><button class="btn" data-act="anSave">حفظ شريط الموقع</button></div>`;
+  h+=`<div class="card"><h3>📨 رسائل الرابطة للأندية (تظهر في فضاء النادي)</h3>${E.nt.map((x,i)=>`<div class="card">${['ar','fr','en'].map(l=>`<label>${LB[l]}</label><textarea data-p="ed.nt.${i}.${l}" ${l==='ar'?'':'dir="ltr"'}>${esc(x[l]||'')}</textarea>`).join('')}
+   <details class="cls"><summary>الموجَّه إلى: ${x.clubs&&x.clubs.length?x.clubs.length+' نوادي':'كل النوادي'}</summary><div class="bd2">${E.clubs.map(c=>`<label class="ck"><input type="checkbox" data-act="ntclub" data-i="${i}" data-c="${esc(c.code)}" ${(x.clubs||[]).includes(c.code)?'checked':''}>${esc(c.name)}</label>`).join('')}<small class="hint">بلا اختيار = كل النوادي</small></div></details>
+   <div class="btns"><label class="ck"><input type="checkbox" data-p="ed.nt.${i}.active" ${x.active!==false?'checked':''}>ظاهرة</label><button class="sm" data-act="trans" data-p="ed.nt.${i}">✨ ترجمة</button><button class="sm" data-act="ntmv" data-i="${i}" data-v="-1">↑</button><button class="sm" data-act="ntmv" data-i="${i}" data-v="1">↓</button><button class="del" data-act="ntDel2" data-i="${i}">حذف</button></div></div>`).join('')||'<p class="hint">لا رسائل.</p>'}
+  <button class="sm ok" data-act="ntAdd2">+ رسالة</button> <button class="btn" data-act="ntSave2">حفظ الرسائل</button></div>`;
+  h+=`<div class="card"><h3>📌 الرسالة الثابتة في فضاء النادي</h3><label class="ck"><input type="checkbox" data-p="ed.cm.show" ${E.cm.show!==false?'checked':''}>إظهارها</label>${['ar','fr','en'].map(l=>`<label>${LB[l]}</label><textarea data-p="ed.cm.${l}" ${l==='ar'?'':'dir="ltr"'}>${esc(E.cm[l]||'')}</textarea>`).join('')}<p class="hint">اتركها فارغة لاستعمال النص الافتراضي.</p><button class="btn" data-act="cmSave">حفظ</button></div>`;
+  const y=window.scrollY;asub(h);window.scrollTo(0,y)}
+async function aOfficials(){const r=await A('a_review_list',{kind:'official',status:'accepted'});if(!r.ok)return;const roles=S.cfg.settings.roles,g={};
+  r.items.forEach(x=>{const k=(x.sub||'').split(' · ')[0];(g[k]=g[k]||[]).push(x)});const ks=roles.map(x=>x.fr).concat(Object.keys(g).filter(k=>!roles.find(x=>x.fr===k)));S.offAll=r.items;
+  asub(`<div class="btns"><button class="sm" data-act="sub" data-v="review" data-k="official">مراجعة الطلبات</button><button class="sm" data-act="crl">⚙️ الصفات والرموز</button><button class="sm" data-act="offx">⬇ Excel</button></div><div class="card">${ks.filter(k=>g[k]).map(k=>`<h3>${esc(roleLabel(k,'ar'))} · ${esc(((roles.find(x=>x.fr===k)||{}).code)||'')} <small>${g[k].length}</small></h3>${g[k].map(x=>`<div class="item"><div><b dir="ltr">${esc(x.title)}</b><small>${esc((x.sub||'').split(' · ').slice(1).join(' · '))}</small></div><span class="tm" dir="ltr">${esc(x.code||'—')}</span></div>`).join('')}`).join('')||'<p class="hint">لا رسميين مقبولين بعد.</p>'}</div>`)}
+async function aEvents(){const r=await A('events_get');if(!r.ok)return;S.evs=r.events;evList()}
 /* ---------- الأحداث والإقلاع ---------- */
 function confirmBox(msg,fn){const m=modal(`<h2>${esc(msg)}</h2><button class="btn" id="cbok">${esc(L('yes'))}</button><button class="btn alt" data-act="closemodal">${esc(L('no'))}</button>`);$('#cbok',m).onclick=()=>{m.remove();fn()}}
 function showPass(t,code,pass,name){const txt=clubMsg({code,pass});modal(`<h2>${esc(t)}</h2><div class="card"><div class="kv"><b>الرقم</b><span dir="ltr">${esc(code)}</span></div><div class="kv"><b>كلمة السر</b><span dir="ltr"><b>${esc(pass)}</b></span></div></div><pre style="white-space:pre-wrap;background:var(--card);padding:10px;border-radius:8px" dir="auto">${esc(txt)}</pre><button class="btn" data-act="copytxt" data-t="${esc(txt)}">نسخ الرسالة</button><button class="btn alt" data-act="closemodal">إغلاق</button>`)}
@@ -436,6 +628,7 @@ clublogout:()=>{S.club=null;S.me=null;ls.del('lae_c');head();render()},
 rescomp:b=>vResults(b.value),stand:b=>{$$('[data-act=stand]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#st_riders').hidden=b.dataset.v!=='riders';$('#st_clubs').hidden=b.dataset.v!=='clubs'},
 newclub:e=>{e.preventDefault&&e.preventDefault();newClubForm()},
 addrider:()=>{collectR();S.R.riders.push(emptyRider());saveDraft();$('#riders').insertAdjacentHTML('beforeend',riderCard(S.R.riders.length-1));$$('.rider').pop().scrollIntoView({block:'center'})},
+pickf:b=>{const card=b.closest('.rider'),i=+card.dataset.i,f=b.dataset.f,inp=$('input[data-f="'+f+'"]',card);inp.value=b.dataset.v;S.R.riders[i][f]=b.dataset.v;b.parentNode.hidden=true;if(f==='nom'){const w=$('.catw',card);if(w)w.hidden=!needCat(b.dataset.v)}saveDraft()},
 delrider:b=>{collectR();S.R.riders.splice(+b.dataset.i,1);saveDraft();$('#riders').innerHTML=S.R.riders.map((_,i)=>riderCard(i)).join('')},
 review:()=>reviewReg(),
 chhorse:b=>askForm({title:L('change_horse'),fields:[{k:'horse',l:L('horse_name'),req:1,latin:1,latn:1}],submit:v=>api('reg_edit',{id:b.dataset.id,mode:'horse',horse:v.horse}),done:r=>{toast(r.requested?L('req_sent'):'✓');vReg()}}),
@@ -444,17 +637,20 @@ editclub:()=>editClub(),rider:b=>riderForm(b.dataset.id),horse:b=>horseForm(b.da
 delr:b=>confirmBox(L('del')+'؟',async()=>{const r=await api('rider_delete',{id:b.dataset.id});r.ok?vClub():toast(errMsg(r))}),
 delh:b=>confirmBox(L('del')+'؟',async()=>{const r=await api('horse_delete',{id:b.dataset.id});r.ok?vClub():toast(errMsg(r))}),
 /* admin */
-sub:b=>{S.sub=b.dataset.v;vAdmin()},adminlogout:()=>{S.admin=null;ls.del('lae_a');head();go('home')},
+sub:b=>{if(b.dataset.k)S.rk=b.dataset.k;go('admin',b.dataset.v)},adminlogout:()=>{S.admin=null;ls.del('lae_a');head();go('home')},
+pendgo:b=>{S.rk=b.dataset.k==='requests'?S.rk:b.dataset.k;S.rs=b.dataset.q?'all':'pending';S.q=b.dataset.q||'';go('admin',b.dataset.k==='requests'?'requests':'review')},gsearch:()=>gSearch(),
+shareev:b=>shareLink('event/'+b.dataset.id),sharepage:()=>shareLink(location.hash.replace(/^#/,'')),
+
 ovcomp:b=>{S.ovComp=b.value;aOverview()},
 toggleopen:async b=>{const r=await A('comp_open',{open:b.dataset.v==='1'},'✓');if(r.ok){await loadCfg();aOverview()}},
-dlall:()=>download('registrations.csv',allCsv()),dlone:()=>download('table_'+S.tb.day+'_'+S.tb.h+'.csv',tableCsv()),wa:()=>window.open('https://wa.me/?text='+encodeURIComponent(waText()),'_blank'),
-receipt:b=>{const ov=S.ov,c=ov.comp,cl=ov.clubs.find(x=>x.code===b.dataset.id),rs=sortRegs(regRows(ov).filter(r=>r.club===b.dataset.id));$('#print').innerHTML=`<h2>${esc(lv(c.name))}</h2><h3>${esc(cl.name)}</h3><table><tr><th>الفارس</th><th>الحصان</th><th>الفئة</th>${c.days.map(d=>'<th>'+dayName(d)+'</th>').join('')}</tr>${rs.map(r=>`<tr><td>${esc(r.rider)}</td><td>${esc(r.horse)}</td><td>${esc(r.cat)}</td>${c.days.map(d=>'<td>'+(r['j'+d]?esc(r['j'+d])+' سم':'')+'</td>').join('')}</tr>`).join('')}</table><p>المشاركات: ${cl.n} · الرسوم: ${cl.fee} دج · المدفوع: ${cl.paid} دج · الباقي: ${cl.balance} دج</p>`;window.print()},
+dlall:()=>exportMenu('registrations',allRows(),'Registrations'),dlone:()=>exportMenu('table_'+S.tb.day+'_'+S.tb.h,tableRows(),'Table'),offx:()=>exportMenu('officials',[['الرمز','الاسم','الصفة']].concat(S.offAll.map(x=>[x.code||'',x.title,(x.sub||'').split(' · ')[0]])),'Officials'),wa:()=>window.open('https://wa.me/?text='+encodeURIComponent(waText()),'_blank'),
+receipt:b=>{const ov=S.ov,c=ov.comp,cl=ov.clubs.find(x=>x.code===b.dataset.id),rs=sortRegs(regRows(ov).filter(r=>r.club===b.dataset.id));$('#print').innerHTML=`<h2>${esc(lv(c.name))}</h2><h3>${esc(cl.name)}</h3><table><tr><th>الفارس</th><th>الحصان</th><th>الفئة</th>${c.days.map(d=>'<th>'+dayName(d)+'</th>').join('')}</tr>${rs.map(r=>`<tr><td>${esc(r.rider)}</td><td>${esc(r.horse)}</td><td>${esc(r.cat)}</td>${c.days.map(d=>'<td>'+(r['j'+d]?esc(hLab(r['j'+d],c.heights,'ar')):'')+'</td>').join('')}</tr>`).join('')}</table><p>المشاركات: ${cl.n} · الرسوم: ${cl.fee} دج · المدفوع: ${cl.paid} دج · الباقي: ${cl.balance} دج</p>`;window.print()},
 pay:b=>askForm({title:'تسجيل دفعة',fields:[{k:'amount',l:'المبلغ (دج)',t:'number',req:1},{k:'note',l:'ملاحظة'}],submit:v=>api('a_pay_add',{club:b.dataset.id,comp:S.ov.comp.id,amount:v.amount,note:v.note}),done:()=>aOverview()}),
 paydel:b=>confirmBox('حذف الدفعة؟',async()=>{await A('a_pay_del',{id:b.dataset.id});aOverview()}),
 tbday:b=>{S.tb.day=b.value;aTables()},tbh:b=>{S.tb.h=b.value;aTables()},
 regcat:async b=>{await A('a_reg_cat',{id:b.dataset.id,cat:b.value},'✓')},
 regwd:b=>confirmBox('سحب هذه المشاركة؟',async()=>{await A('a_reg_status',{id:b.dataset.id,status:'withdrawn'});aTables()}),
-printtb:()=>{const c=S.ov.comp;$('#print').innerHTML=`<h2>${esc(lv(c.name))} · ${dayName(S.tb.day)} · ${esc(S.tb.h)} سم</h2>`+$('#asub table').outerHTML;window.print()},
+printtb:()=>{const c=S.ov.comp;$('#print').innerHTML=`<h2>${esc(lv(c.name))} · ${dayName(S.tb.day)} · ${esc(hLab(S.tb.h,S.ov.comp.heights,'ar'))}</h2>`+$('#asub table').outerHTML;window.print()},
 onbehalf:()=>onBehalf(),
 reqd:async b=>{const r=await A('a_request_decide',{id:b.dataset.id,ok:b.dataset.v==='1'},'✓');if(r.ok)aRequests()},
 rk:b=>{S.rk=b.dataset.v;aReview()},rst:b=>{S.rs=b.value;aReview()},viewdoc:b=>viewDoc(b.dataset.id,b.dataset.w),
@@ -468,11 +664,29 @@ clubedit:b=>{const c=S.clubs.find(x=>x.code===b.dataset.id),f=[{k:'name',l:'ال
 clubmsg:b=>{const c=S.clubs.find(x=>x.code===b.dataset.id);copyText(clubMsg(c))},
 unlock:async b=>{await A('club_unlock',{code:b.dataset.id},'✓');aClubs()},
 clubimp:b=>askForm({title:'استيراد لنادي '+b.dataset.id,intro:'ألصق الأسطر (من Excel): للفرسان: <b>الاسم, اللقب, YYYY-MM-DD</b> — للخيول: <b>الاسم, السنة, اللون, الجنس, السلالة</b> (باللغة الفرنسية).',fields:[{k:'kind',l:'النوع',t:'select',opts:[{v:'rider',l:'فرسان'},{v:'horse',l:'خيول'}]},{k:'text',l:'الأسطر',t:'textarea',req:1}],submit:async v=>{const rows=v.text.split(/\n/).map(l=>l.split(/[,;\t]/).map(x=>x.trim())).filter(r=>r.length>1&&r[0]).map(r=>v.kind==='rider'?{first:r[0],last:r[1],dob:r[2]}:{name:r[0],year:r[1],coat:r[2],sex:r[3],breed:r[4]});const r=await api('a_import',{club:b.dataset.id,kind:v.kind,rows});if(r.ok)toast('أضيف '+r.added+(r.skipped.length?' · تخطّى الأسطر: '+r.skipped.join(','):''));return r}}),
-addh:()=>$('#hts').insertAdjacentHTML('beforeend',hRow({})),adds:()=>$('#stf').insertAdjacentHTML('beforeend',sRow({})),
-addsd:()=>['President of Jury','Chef de piste','Chef steward','Head of veterinary committee'].forEach(x=>$('#stf').insertAdjacentHTML('beforeend',sRow({role:x}))),
-rmrow:b=>b.closest('.row').remove(),savecomp:()=>saveComp(),
+hadd:()=>{const c=S.ce;c.heights.push({h:newHid(),label:{ar:'',fr:'',en:''},min:'',max:'',limit:'',fee:'',prize:'',active:true,course:'',courseShow:true,time:'',dur:''});S.cOpen['h'+(c.heights.length-1)]=1;S.cOpen.c=1;compHub()},
+hdel:b=>confirmBox('حذف هذا الشوط؟ (للإيقاف المؤقت بدون حذف: ألغِ تفعيله)',()=>{S.ce.heights.splice(+b.dataset.i,1);S.cOpen={g:1,c:1};compHub()}),
+hmv:b=>{const i=+b.dataset.i,j=i+ +b.dataset.v,a=S.ce.heights;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];S.cOpen={g:1,c:1};compHub()},
+ndays:b=>{const n=+b.value,c=S.ce;c.days=[1,2,3].slice(0,n);if(c.day1){if(n>1&&!c.day2)c.day2=addDays(c.day1,1);if(n>2&&!c.day3)c.day3=addDays(c.day1,2)}compHub()},
+ntadd:()=>{S.ce.info.notes.push({ar:'',fr:'',en:''});S.cOpen.p=1;compHub()},ntdel:b=>{S.ce.info.notes.splice(+b.dataset.i,1);compHub()},
+stadd:()=>{S.ce.staff.push({role:'',name:'',off:''});S.cOpen.s=1;compHub()},stdel:b=>{S.ce.staff.splice(+b.dataset.i,1);compHub()},
+stdef:()=>{['Président du jury','Chef de piste','Chef steward','Head of veterinary committee'].forEach(r=>S.ce.staff.push({role:r,name:'',off:''}));S.cOpen.s=1;compHub()},
+stpick:b=>{const s=S.ce.staff[+b.dataset.i],o=S.accOff[+b.value];if(o){s.name=o.name;s.off=o.code||'';if(!s.role)s.role=o.role}else s.off='';compHub()},
+crsup:async b=>{const id=await upFile(b);if(id){S.ce.heights[+b.dataset.i].course=id;S.ce.heights[+b.dataset.i].courseShow=true;S.cOpen['h'+b.dataset.i]=1;toast('رُفع الملف — اضغط حفظ المسابقة');compHub()}},
+crsdel:b=>{S.ce.heights[+b.dataset.i].course='';S.cOpen['h'+b.dataset.i]=1;compHub()},
+resup:async b=>{const id=await upFile(b);if(id){const f=b.files[0];S.ce.resfiles[b.dataset.d]={id,show:true,name:f?f.name.slice(0,60):''};S.cOpen.r=1;toast('رُفع الملف — اضغط حفظ المسابقة');compHub()}},
+resdel:b=>{delete S.ce.resfiles[b.dataset.d];S.cOpen.r=1;compHub()},
+trans:async b=>{const o=getP(S,b.dataset.p),pre=b.dataset.pre||'',ar=o[pre+'ar'];if(!ar)return toast('اكتب العربي أولا');const r=await A('translate',{text:ar,from:'ar'});if(!r.ok)return;let any=false;['fr','en'].forEach(l=>{if(r[l]&&!o[pre+l]){o[pre+l]=r[l];any=true}});toast(any?'مسودة — راجعها قبل الحفظ':'الحقول مملوءة');S.ed?notesView():compHub()},
+savecomp:()=>saveComp(),
+anAdd:()=>{if(S.ed.an.length>=10)return toast('الحد 10');S.ed.an.push({text_ar:'',text_fr:'',text_en:'',active:true});notesView()},anDel:b=>{S.ed.an.splice(+b.dataset.i,1);notesView()},
+anSave:async()=>{const r=await A('ann_save',{items:S.ed.an,email:!!($('#anmail')&&$('#anmail').checked)},'✓');if(r.ok){await loadCfg();head();aNotes()}},
+ntAdd2:()=>{S.ed.nt.push({ar:'',fr:'',en:'',clubs:[],active:true});notesView()},ntDel2:b=>{S.ed.nt.splice(+b.dataset.i,1);notesView()},
+ntmv:b=>{const i=+b.dataset.i,j=i+ +b.dataset.v,a=S.ed.nt;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];notesView()},
+ntclub:b=>{const n=S.ed.nt[+b.dataset.i];n.clubs=n.clubs||[];const k=n.clubs.indexOf(b.dataset.c);if(b.checked&&k<0)n.clubs.push(b.dataset.c);if(!b.checked&&k>=0)n.clubs.splice(k,1)},
+ntSave2:async()=>{const r=await A('notes_save',{items:S.ed.nt},'✓');if(r.ok)aNotes()},
+cmSave:async()=>{const r=await A('cfg_save',{key:'settings',value:{clubMsg:S.ed.cm}},'✓');if(r.ok)loadCfg()},
 setting:async b=>{const r=await A('cfg_save',{key:'settings',value:{[b.dataset.k]:b.checked}},'✓');if(r.ok)loadCfg()},
-compnew:()=>confirmBox('إنشاء مسابقة جديدة؟ الحالية تُؤرشف (تبقى محفوظة) ويبدأ التسجيل من الصفر.',async()=>{const r=await A('comp_new',{},'✓');if(r.ok){await loadCfg();aComp()}}),
+compnew:()=>confirmBox('إنشاء مسابقة جديدة؟ الحالية تُؤرشف (تبقى محفوظة) ويبدأ التسجيل من الصفر.',async()=>{const r=await A('comp_new',{},'✓');if(r.ok){S.cOpen={g:1};await loadCfg();aComp()}}),
 drday:b=>{S.dr.day=+b.value;aDraw()},drh:b=>{S.dr.h=b.value;aDraw()},
 shuffle:()=>{for(let i=S.drRows.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[S.drRows[i],S.drRows[j]]=[S.drRows[j],S.drRows[i]]}drawList()},
 mv:b=>{const i=+b.dataset.i,j=i+ +b.dataset.v;if(j<0||j>=S.drRows.length)return;[S.drRows[i],S.drRows[j]]=[S.drRows[j],S.drRows[i]];drawList()},
@@ -487,8 +701,7 @@ cid:()=>{const i=S.cc.identity,n=i.name||{};askForm({title:'الاسم والش�
 clg:()=>{const l=S.cc.league,ad=l.address||{},ab=l.about||{};askForm({title:'معلومات الرابطة',fields:[{k:'ab_ar',l:'نبذة (عربي)',t:'textarea',val:ab.ar},{k:'ab_fr',l:'À propos (FR)',t:'textarea',val:ab.fr},{k:'ab_en',l:'About (EN)',t:'textarea',val:ab.en},{k:'founded',l:'سنة التأسيس',val:l.founded},{k:'president',l:'الرئيس',val:l.president},{k:'phone',l:'الهاتف',val:l.phone},{k:'email',l:'بريد الرابطة (تصله رسائل "اتصل بنا")',t:'email',val:l.email},{k:'ad_ar',l:'العنوان (عربي)',val:ad.ar},{k:'ad_fr',l:'Adresse (FR)',val:ad.fr},{k:'ad_en',l:'Address (EN)',val:ad.en}],
   submit:v=>api('cfg_save',{key:'league',value:{about:{ar:v.ab_ar,fr:v.ab_fr,en:v.ab_en},founded:v.founded,president:v.president,phone:v.phone,email:v.email,address:{ar:v.ad_ar,fr:v.ad_fr,en:v.ad_en}}}),done:async()=>{await loadCfg();toast('✓')}})},
 cev:async()=>{const r=await A('events_get');if(!r.ok)return;S.evs=r.events;evList()},
-can:()=>askForm({title:'الإعلان العلوي',intro:'اترك العربي فارغا لحذف الإعلان.',fields:[{k:'ar',l:'النص (عربي)'},{k:'fr',l:'Texte (FR)'},{k:'en',l:'Text (EN)'},{k:'email',l:'أرسله أيضا بالبريد لكل النوادي',t:'check'}],submit:v=>api('ann_save',{items:v.ar?[{text_ar:v.ar,text_fr:v.fr,text_en:v.en}]:[],email:v.email}),done:async r=>{await loadCfg();head();toast('✓ '+(r.mails?r.mails+' بريد':''))}}),
-crl:()=>{const st=S.cc.settings;askForm({title:'الرسميون',fields:[{k:'code',l:'رمز مشترك للتسجيل (اختياري)',val:st.officialsCode},{k:'roles',l:'الصفات (سطر لكل صفة: عربي|فرنسي|إنجليزي)',t:'textarea',val:lines(st.roles,r=>[r.ar,r.fr,r.en].join('|'))}],submit:v=>api('cfg_save',{key:'settings',value:{officialsCode:v.code,roles:v.roles.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a[1]||a[0]).map(a=>({ar:a[0]||a[1],fr:a[1]||a[0],en:a[2]||a[1]||a[0]}))}}),done:async()=>{await loadCfg();toast('✓')}})},
+crl:()=>{const st=S.cc.settings;askForm({title:'الرسميون',fields:[{k:'code',l:'رمز مشترك للتسجيل (اختياري)',val:st.officialsCode},{k:'roles',l:'الصفات (سطر لكل صفة: عربي|فرنسي|إنجليزي|حروف الرمز)',t:'textarea',val:lines(st.roles,r=>[r.ar,r.fr,r.en,r.code||'X'].join('|'))}],submit:v=>api('cfg_save',{key:'settings',value:{officialsCode:v.code,roles:v.roles.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a[1]||a[0]).map(a=>({ar:a[0]||a[1],fr:a[1]||a[0],en:a[2]||a[1]||a[0],code:(a[3]||'X').replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,3)||'X'}))}}),done:async()=>{await loadCfg();toast('✓');aOfficials()}})},
 ctx:()=>{const keys=Object.keys(I).filter(k=>!k.startsWith('e_')),tx=S.cc.texts||{};const m=modal(`<h2>تعديل النصوص</h2><label>النص</label><select id="tk">${keys.map(k=>`<option value="${k}">${esc(I[k][0])} (${k})</option>`).join('')}</select>${['ar','fr','en'].map((l,i)=>`<label>${l}</label><input id="tv_${l}" dir="auto">`).join('')}<p class="hint">اترك الحقل فارغا لإرجاع النص الأصلي.</p><button class="btn" id="tsv">حفظ</button><button class="btn alt" data-act="closemodal">إغلاق</button>`);
   const fill=()=>{const k=$('#tk',m).value;['ar','fr','en'].forEach((l,i)=>$('#tv_'+l,m).value=(tx[l]||{})[k]||'');};fill();$('#tk',m).onchange=fill;
   $('#tsv',m).onclick=async()=>{const k=$('#tk',m).value;['ar','fr','en'].forEach(l=>{tx[l]=tx[l]||{};const v=$('#tv_'+l,m).value.trim();if(v)tx[l][k]=v;else delete tx[l][k]});const r=await A('cfg_save',{key:'texts',value:tx},'✓');if(r.ok){await loadCfg();head()}}},
@@ -501,19 +714,41 @@ userdel:b=>confirmBox('حذف المستخدم؟',async()=>{await A('users_del',
 mypass:()=>askForm({title:'كلمة سر المالك',fields:[{k:'old',l:'الحالية',t:'password',req:1},{k:'pw',l:'الجديدة (8 أحرف على الأقل)',t:'password',req:1}],submit:v=>api('pass_change',v),done:r=>{S.admin.token=r.token;ls.set('lae_a',S.admin);toast('✓')}}),
 backup:async()=>{await A('backup',{},'تمت النسخة ✓')},
 evedit:b=>{const i=+b.dataset.i,e=i>=0?S.evs[i]:{visible:'TRUE'};askForm({title:'حدث',fields:eFields(e).concat([{k:'img',l:'صورة',t:'file'},{k:'vis',l:'ظاهر',t:'check',val:e.visible!=='FALSE'}]),submit:async v=>{let img=e.img||'';if(v.img){const u=await api('upload_public',{file:v.img});if(!u.ok)return u;img=u.url}const o=Object.assign({},e,v,{img,visible:v.vis});delete o.vis;if(i>=0)S.evs[i]=o;else S.evs.unshift(o);return{ok:true}},done:evList})},
-evdel:b=>{S.evs.splice(+b.dataset.i,1);evList()},evup:b=>{const i=+b.dataset.i;if(i>0){[S.evs[i-1],S.evs[i]]=[S.evs[i],S.evs[i-1]];evList()}},
-evsave:async()=>{const r=await A('events_save',{events:S.evs},'✓');if(r.ok){await loadCfg();aContent()}}
+evdn:b=>{const i=+b.dataset.i;if(i<S.evs.length-1){[S.evs[i+1],S.evs[i]]=[S.evs[i],S.evs[i+1]];evList()}},evdel:b=>{S.evs.splice(+b.dataset.i,1);evList()},evup:b=>{const i=+b.dataset.i;if(i>0){[S.evs[i-1],S.evs[i]]=[S.evs[i],S.evs[i-1]];evList()}},
+evsave:async()=>{const r=await A('events_save',{events:S.evs},'✓');if(r.ok){await loadCfg();evList()}}
 };
-function evList(){asub(`<h2>الأحداث</h2><div class="btns"><button class="sm ok" data-act="evedit" data-i="-1">+ حدث</button><button class="sm" data-act="evsave">حفظ الترتيب والتغييرات</button><button class="sm" data-act="sub" data-v="content">رجوع</button></div><div class="card">${S.evs.map((e,i)=>`<div class="item"><div><b>${esc(e.title_ar)}</b><small>${esc(e.date)} ${e.visible==='FALSE'||e.visible===false?'· مخفي':''}</small></div><div class="btns"><button class="sm" data-act="evup" data-i="${i}">↑</button><button class="sm" data-act="evedit" data-i="${i}">تعديل</button><button class="del" data-act="evdel" data-i="${i}">حذف</button></div></div>`).join('')||'<p class="hint">لا أحداث.</p>'}</div>`)}
+function evList(){asub(`<h2>الأحداث</h2><div class="btns"><button class="sm ok" data-act="evedit" data-i="-1">+ حدث</button><button class="sm" data-act="evsave">حفظ الترتيب والتغييرات</button><button class="sm" data-act="sub" data-v="home">← الرئيسية</button></div><div class="card">${S.evs.map((e,i)=>`<div class="item"><div><b>${esc(e.title_ar)}</b><small>${esc(e.date)} ${e.visible==='FALSE'||e.visible===false?'· مخفي':''}</small></div><div class="btns"><button class="sm" data-act="evup" data-i="${i}">↑</button><button class="sm" data-act="evdn" data-i="${i}">↓</button><button class="sm" data-act="evedit" data-i="${i}">تعديل</button><button class="del" data-act="evdel" data-i="${i}">حذف</button></div></div>`).join('')||'<p class="hint">لا أحداث.</p>'}</div>`)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if(b.tagName==='SELECT'||(b.tagName==='INPUT'&&b.type==='checkbox'))return;if(b.tagName==='A')e.preventDefault();const f=ACT[b.dataset.act];if(f)f(b,e)});
 document.addEventListener('change',e=>{const b=e.target.closest('select[data-act],input[type=checkbox][data-act]');if(b){const f=ACT[b.dataset.act];if(f)f(b,e)}});
 function onField(e){const t=e.target;
+  if(t.dataset&&t.dataset.p&&t.tagName!=='BUTTON'){const v=t.type==='checkbox'?t.checked:t.value;setPath(S,t.dataset.p,v);
+    if(t.dataset.p==='ce.day1'||t.dataset.p==='ce.day2'){const c=S.ce;if(t.dataset.p==='ce.day1'&&c.days.length>1)c.day2=addDays(v,1);if(c.days.length>2)c.day3=addDays(t.dataset.p==='ce.day1'?v:c.day2,t.dataset.p==='ce.day1'?2:1);[1,2,3].forEach(d=>{const i=$('#cdt'+d);if(i&&c['day'+d]!==undefined)i.value=c['day'+d]||'';const w=$('.wd[data-d="'+d+'"]');if(w)w.textContent=wday(c['day'+d],'ar')})}
+    if(t.dataset.re&&e.type==='change'){compHub()}return}
   if(t.dataset&&t.dataset.f&&S.R){const card=t.closest('.rider');if(!card)return;const i=+card.dataset.i;S.R.riders[i][t.dataset.f]=t.value.replace(/\s+/g,' ');if(t.dataset.f==='nom'){const w=$('.catw',card);if(w)w.hidden=!needCat(t.value)}saveDraft()}
   else if(t.id==='resp'||t.id==='tel'){if(S.R)collectR()}
   else if(t.dataset&&t.dataset.rs!=null){const [si,ri]=t.dataset.rs.split('.');const f=t.dataset.f2;if(ri==null)S.rsec[+si][f]=f==='count'?t.checked:t.value;else{const w=S.rsec[+si].rows[+ri];w[f]=f==='rank'?(+t.value||0):t.value;if(f==='rider'&&e.type==='change'){const g=(S.rreg||[]).find(x=>x.rider===t.value);if(g){if(!w.horse)w.horse=g.horse;if(!w.club)w.club=g.clubName;setTimeout(resList,0)}}}}}
+document.addEventListener('toggle',e=>{const d=e.target;if(S.cOpen&&d.dataset){if(d.dataset.sec)S.cOpen[d.dataset.sec]=d.open?1:0;if(d.dataset.hi!=null)S.cOpen['h'+d.dataset.hi]=d.open?1:0}},true);
 document.addEventListener('input',onField);document.addEventListener('change',onField);
+// autocomplete list under rider/horse fields
+function sug(inp){if(inp.tagName!=='INPUT')return;const card=inp.closest('.rider');if(!card)return;const f=inp.dataset.f;if(f!=='nom'&&f!=='cheval')return;const box=$('.pick[data-f="'+f+'"]',card);if(!box)return;
+  const all=f==='nom'?S.me.riders.map(x=>x.first+' '+x.last):S.me.horses.map(x=>x.name);const q=nm(inp.value);
+  const m=all.filter(n=>!q||nm(n).includes(q)).slice(0,30);
+  box.innerHTML=m.map(n=>`<button type="button" data-act="pickf" data-f="${f}" data-v="${esc(n)}">${esc(n)}</button>`).join('');box.hidden=!m.length||(m.length===1&&nm(m[0])===q)}
+document.addEventListener('focusin',e=>{if(e.target.dataset&&e.target.dataset.f)sug(e.target)});
+document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.f)sug(e.target)});
+document.addEventListener('focusout',e=>{const t=e.target;if(t.tagName==='INPUT'&&t.dataset&&t.dataset.f){const card=t.closest('.rider'),b=card&&$('.pick[data-f="'+t.dataset.f+'"]',card);if(b)setTimeout(()=>{b.hidden=true},250)}});
+// keep focused field visible above the on-screen keyboard
+(function(){const vv=window.visualViewport;
+function pad(){const k=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0;document.body.style.paddingBottom=k>80?(k+40)+'px':''}
+function show(el){if(!el||!el.scrollIntoView)return;setTimeout(()=>{try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){el.scrollIntoView()}},320)}
+if(vv){vv.addEventListener('resize',()=>{pad();const a=document.activeElement;if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))show(a)})}
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)&&!t.classList.contains('hp'))show(t)});
+document.addEventListener('focusout',()=>setTimeout(pad,200))})();
 (async function boot(){
-  const h=location.hash.replace('#','');if(['home','events','results','reg','club','off','contact'].includes(h))S.tab=h;
-  head();main(`<p class="hint">${esc(L('loading'))}</p>`);await loadCfg();head();render()})();
+  window.addEventListener('hashchange',route);
+  const cached=ls.get('lae_cfg',null);
+  if(cached){S.cfg=cached;route();loadCfg().then(ok=>{if(ok&&!['reg','club','off','contact','admin'].includes(S.tab)){head();render()}else if(ok)head()})}
+  else{const p=parseHash();S.tab=PUBTABS.includes(p.tab)?p.tab:(p.tab==='event'?'events':'home');if(S.tab==='admin')S.sub=p.sub||'home';head();main(`<p class="hint">${esc(L('loading'))}</p>`);await loadCfg();route()}
+})();
 </script>
 </body></html>
